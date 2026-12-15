@@ -5,7 +5,12 @@ Mockups für Power-BI-Berichtsseiten per Drag & Drop entwerfen, gemeinsam mit de
 > **Prototyp aus der VibeCoding-Schulung. Nur erfundene Testdaten, nicht für den Betrieb.**
 > Soll das Werkzeug später von Kolleg*innen genutzt werden, wird es in ein Azure-DevOps-Repository überführt und vorher auf Sicherheit und Barrierefreiheit geprüft.
 
-## Starten
+## Online ansehen
+https://testviber.github.io/VibeCoding_PowerBIMockupBuilder/
+
+Die Seite ist öffentlich (GitHub Pages, Branch `claude/upbeat-edison-0siake`) und wird nach jedem Hochladen auf diesen Branch nach ein bis zwei Minuten aktualisiert. Nur erfundene Inhalte eingeben. Eingaben bleiben im Browser und werden nicht auf GitHub gespeichert.
+
+## Lokal starten
 1. Im Projektordner: `python -m http.server 8000`
 2. Im Browser http://localhost:8000 öffnen
 
