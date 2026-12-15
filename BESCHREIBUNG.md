@@ -46,6 +46,8 @@ Baustein (je Visual):
 
 Bausteinkatalog Version 1 (jeweils mit erfundenen Beispieldaten): KPI-Karte, Säulendiagramm, Balkendiagramm, Liniendiagramm, Kombidiagramm (Säule + Linie), Ringdiagramm, Tabelle, Matrix, Datenschnitt (Dropdown), Textfeld für Überschriften.
 
+Erweiterung des Bausteinkatalogs (Stand 15.12.2026, ebenfalls mit erfundenen Beispieldaten): Mehrzeilige Karte, Messgerät (Zielwert), Gestapeltes Säulendiagramm, 100 % gestapelte Balken, Flächendiagramm, Wasserfalldiagramm, Treemap, Trichterdiagramm, Punktdiagramm. Alle brauchen für „Abgestimmt“ eine Kennzahl.
+
 ## Regeln
 - Wenn ein Baustein auf die Seite gezogen wird, dann erscheint er mit Beispieldaten und Beispielbeschriftungen im Gewobag-Design.
 - Wenn ein Baustein verschoben oder in der Größe geändert wird, dann rastet er am Raster ein und bleibt vollständig innerhalb der Seite.
@@ -92,12 +94,13 @@ Bedienung am Desktop; Tastaturbedienung und ausreichende Kontraste.
 - Ein Beispiel-Mockup mit allen Bausteintypen, Status „Entwurf“.
 - Ein zweites unvollständiges Beispiel-Mockup: Fachbereich leer, zwei Bausteine ohne Kennzahl.
 - Ein Beispiel-Mockup mit Sonderzeichen (ä, ö, ü, ß, „“, –, €, m²) und abgekürzten Titeln, Status „Abgestimmt“.
+- Ein Beispiel-Mockup mit allen weiteren Visuals aus der Erweiterung des Bausteinkatalogs, Status „Entwurf“.
 - Eine absichtlich fehlerhafte Datei zum Testen des Öffnens.
 
 Alle Beispiele liegen zusätzlich als einzelne Dateien im Ordner `beispiele/` und lassen sich mit „Öffnen“ laden.
 
 ## Fertig, wenn
-- Alle acht Testfälle in TESTFAELLE.md sind bestanden.
+- Alle Testfälle in TESTFAELLE.md sind bestanden.
 - Ein Mockup mit sechs Bausteinen lässt sich in einem Probelauf in unter zehn Minuten erstellen.
 - Eine gespeicherte Datei öffnet sich wieder identisch.
 - Der PNG-Export entspricht der Ansicht am Bildschirm.
@@ -116,6 +119,7 @@ Weitere Festlegungen:
 - Berichtsseite 1280 × 720 Punkte, Raster 8. Bausteine dürfen sich überlappen. Mindestgröße 48 × 40.
 - Tastatur: Tab wählt einen Baustein, Pfeiltasten verschieben, Umschalt + Pfeiltasten ändern die Größe (je 8 Punkte), Eingabetaste springt zu den Angaben, Entf löscht nach Rückfrage, Esc hebt die Auswahl auf.
 - Jede inhaltliche Änderung (auch Verschieben) setzt „Abgestimmt“ auf „Entwurf“ zurück und löscht das Datum „Abgestimmt am“.
+- Weitere Visuals: nur Standard-Visuals von Power BI im Stil der Vorlage. Trichter und Treemap verwenden Blau-Abstufungen, 100 % gestapelte Balken die Anteilfarben, das Wasserfalldiagramm Blau 350 für Anstieg, Anthrazit 350 für Rückgang und Blau 700 für Summen. Geo-Karten und Custom Visuals bleiben Nicht-Ziele.
 - Farbauswahl je Baustein: Blau 700, Blau 600, Blau 500, Blau 350, Violett 500, Violett 600, Anthrazit 700, Anthrazit 350 oder „Automatisch“. Bei mehreren Reihen beginnt die Reihenfolge mit der gewählten Farbe, danach folgen die Datenfarben.
 - Alle Stufen der Palette V11 (einschließlich Warnung, Erfolg, Fehler und Weiß als Fläche) stehen in `daten.json` und gelten als Teil der Palette.
 - Speichern und Export laden eine Datei herunter; der Dateiname leitet sich aus dem Berichtstitel ab.

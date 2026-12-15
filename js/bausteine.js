@@ -27,6 +27,8 @@ export const FARBEN = {
   fehler: '#E03355', // Rot 500
   auswahl: '#0391A9', // Blau 600
 };
+const STUFEN = ['#006678', '#0391A9', '#3ABDD8', '#81D0E4', '#B7E3EF']; // Blau 700 bis 200 (Trichter, Treemap)
+const ANTEILE = ['ring', 'balken100']; // Teile eines Ganzen: Anteilfarben
 const WAERME = ['#E8F6FA', '#D8F0F7', '#B7E3EF', '#81D0E4']; // Matrix-Schattierung Blau 50–350
 
 export function esc(s) {
@@ -163,6 +165,49 @@ function flaeche(b, oben, ax, { rechts = 0 } = {}) {
   return { x0: 18 + breiteLabels(ax.werte) + 8, x1: b.breite - 18 - rechts, y0: oben, y1: b.hoehe - 26 };
 }
 const zuKlein = (fl) => fl.x1 - fl.x0 < 40 || fl.y1 - fl.y0 < 30;
+
+/** Textfarbe mit dem besseren Kontrast (WCAG) auf einer Füllfarbe: Neutral 800 oder Weiß. */
+function textAuf(hex) {
+  const kanal = (i) => {
+    const c = parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  const l = 0.2126 * kanal(0) + 0.7152 * kanal(1) + 0.0722 * kanal(2);
+  return 1.05 / (l + 0.05) >= (l + 0.05) / 0.0601 ? FARBEN.karte : FARBEN.text;
+}
+
+/** Treemap-Aufteilung („squarified“): liefert je Wert [x, y, breite, höhe] in der Reihenfolge der Werte. */
+function kacheln(werte, x, y, w, h) {
+  const summe = werte.reduce((a, v) => a + v, 0) || 1;
+  let rest = werte.map((v, i) => [(v / summe) * w * h, i]).sort((a, c) => c[0] - a[0]);
+  const ergebnis = [];
+  const schlechteste = (reihe, kurz) => {
+    const s = reihe.reduce((a, [v]) => a + v, 0);
+    const gross = Math.max(...reihe.map(([v]) => v));
+    const klein = Math.min(...reihe.map(([v]) => v));
+    return Math.max((kurz * kurz * gross) / (s * s), (s * s) / (kurz * kurz * Math.max(klein, 1e-9)));
+  };
+  while (rest.length) {
+    const kurz = Math.min(w, h);
+    let n = 1;
+    while (n < rest.length && schlechteste(rest.slice(0, n + 1), kurz) <= schlechteste(rest.slice(0, n), kurz)) n++;
+    const reihe = rest.slice(0, n);
+    const s = reihe.reduce((a, [v]) => a + v, 0);
+    if (w >= h) {
+      const rw = s / (h || 1);
+      let yy = y;
+      for (const [v, i] of reihe) { ergebnis[i] = [x, yy, rw, v / (rw || 1)]; yy += v / (rw || 1); }
+      x += rw; w -= rw;
+    } else {
+      const rh = s / (w || 1);
+      let xx = x;
+      for (const [v, i] of reihe) { ergebnis[i] = [xx, y, v / (rh || 1), rh]; xx += v / (rh || 1); }
+      y += rh; h -= rh;
+    }
+    rest = rest.slice(n);
+  }
+  return ergebnis;
+}
 
 const ZEICHNER = {
   kpi(b, bsp, f) {
@@ -365,6 +410,225 @@ const ZEICHNER = {
       t(2, h / 2 + gr * 0.36, b.titel, { gr, farbe: b.farbe || FARBEN.text, fett: 700, abstand: -0.2, maxw: w - 4 })
     );
   },
+
+  // ---- Erweiterung: weitere Standard-Visuals ----
+
+  karten(b, bsp) {
+    const { breite: w, hoehe: h } = b;
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    const n = bsp.eintraege.length;
+    const spalten = w >= 520 ? Math.min(4, n) : w >= 260 ? Math.min(2, n) : 1;
+    const zeilen = Math.ceil(n / spalten);
+    const abstand = 8;
+    const cw = (w - 36 - (spalten - 1) * abstand) / spalten;
+    const ch = (h - k.y - 14 - (zeilen - 1) * abstand) / zeilen;
+    if (cw < 40 || ch < 34) return s;
+    bsp.eintraege.forEach((e, i) => {
+      const x = 18 + (i % spalten) * (cw + abstand);
+      const y = k.y + 2 + Math.floor(i / spalten) * (ch + abstand);
+      s += rechteck(x, y, cw, ch, FARBEN.seite, ` stroke="${FARBEN.gitter}"`);
+      s += t(x + 12, y + 17, e.titel, { gr: 11, maxw: cw - 24 });
+      const gr = begrenzen((ch - 30) * 0.55, 13, 26);
+      s += t(x + 12, y + 20 + gr, e.wert, { gr, farbe: b.farbe || FARBEN.wert, fett: 700, maxw: cw - 24 });
+      if (ch - 20 - gr > 26) {
+        s += t(x + 12, y + 38 + gr, e.vergleich, { gr: 10.5, farbe: e.trend === 'negativ' ? FARBEN.minus : FARBEN.plus, maxw: cw - 24 });
+      }
+    });
+    return s;
+  },
+
+  messgeraet(b, bsp, f) {
+    const { breite: w, hoehe: h } = b;
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    const ra = Math.min((w - 36) / 2, h - k.y - 40);
+    if (ra < 24) return s;
+    const ri = ra * 0.72;
+    const cx = w / 2;
+    const cy = k.y + 8 + ra;
+    const p = (rad, a) => `${r(cx + rad * Math.cos(a))} ${r(cy + rad * Math.sin(a))}`;
+    const bogen = (a0, a1, farbe) =>
+      `<path d="M${p(ra, a0)} A${r(ra)} ${r(ra)} 0 0 1 ${p(ra, a1)} L${p(ri, a1)} A${r(ri)} ${r(ri)} 0 0 0 ${p(ri, a0)} Z" fill="${farbe}"/>`;
+    const anteil = (v) => begrenzen((v - bsp.min) / (bsp.max - bsp.min || 1), 0, 1);
+    s += bogen(Math.PI, 2 * Math.PI, FARBEN.gitter);
+    if (anteil(bsp.wert) > 0) s += bogen(Math.PI, Math.PI * (1 + anteil(bsp.wert)), f(0));
+    const az = Math.PI * (1 + anteil(bsp.ziel));
+    s += `<line x1="${r(cx + (ri - 5) * Math.cos(az))}" y1="${r(cy + (ri - 5) * Math.sin(az))}" x2="${r(cx + (ra + 5) * Math.cos(az))}" y2="${r(cy + (ra + 5) * Math.sin(az))}" stroke="${FARBEN.text}" stroke-width="2.5"/>`;
+    s += t(cx, cy - 4, `${zahl(bsp.wert)}${bsp.einheit}`, { gr: begrenzen(ri * 0.4, 12, 30), farbe: FARBEN.wert, fett: 700, anker: 'middle', maxw: ri * 1.8 });
+    s += t(cx, cy + 16, `Ziel ${zahl(bsp.ziel)}${bsp.einheit}`, { gr: 11, farbe: FARBEN.text, anker: 'middle', maxw: ri * 2 });
+    s += t(cx - (ra + ri) / 2, cy + 16, zahl(bsp.min), { anker: 'middle' });
+    s += t(cx + (ra + ri) / 2, cy + 16, zahl(bsp.max), { anker: 'middle' });
+    return s;
+  },
+
+  saeuleStapel(b, bsp, f) {
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    const summen = bsp.kategorien.map((_, i) => bsp.reihen.reduce((a, x) => a + x.werte[i], 0));
+    const ax = achse(Math.max(...summen), b.hoehe - k.y - 52);
+    const fl = flaeche(b, k.y + 26, ax);
+    if (zuKlein(fl)) return s;
+    s += legende(bsp.reihen.map((x, i) => [x.name, f(i)]), (fl.x0 + fl.x1) / 2, k.y + 8);
+    s += gitter(fl, ax);
+    const slot = (fl.x1 - fl.x0) / bsp.kategorien.length;
+    const bw = slot * 0.62;
+    bsp.kategorien.forEach((_, i) => {
+      let y = fl.y1;
+      bsp.reihen.forEach((x, j) => {
+        const hh = (x.werte[i] / ax.oben) * (fl.y1 - fl.y0);
+        s += rechteck(fl.x0 + i * slot + (slot - bw) / 2, y - hh, bw, hh, f(j), ` stroke="${FARBEN.karte}" stroke-width="1"`);
+        y -= hh;
+      });
+    });
+    return s + kategorien(fl, bsp.kategorien);
+  },
+
+  balken100(b, bsp, f) {
+    const { breite: w, hoehe: h } = b;
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    const lw = Math.min(120, w * 0.28);
+    const x0 = 18 + lw + 12;
+    const x1 = w - 18;
+    const y0 = k.y + 22;
+    const y1 = h - 12;
+    if (x1 - x0 < 40 || y1 - y0 < 20) return s;
+    s += legende(bsp.reihen.map((x, i) => [x.name, f(i)]), (x0 + x1) / 2, k.y + 8);
+    const zh = (y1 - y0) / bsp.kategorien.length;
+    const bh = Math.min(22, zh * 0.66);
+    bsp.kategorien.forEach((name, i) => {
+      const y = y0 + i * zh + (zh - bh) / 2;
+      s += t(18, y + bh / 2 + 4, name, { gr: 12, farbe: FARBEN.text, maxw: lw });
+      const summe = bsp.reihen.reduce((a, x) => a + x.werte[i], 0) || 1;
+      let x = x0;
+      bsp.reihen.forEach((reihe, j) => {
+        const bw = (reihe.werte[i] / summe) * (x1 - x0);
+        s += rechteck(x, y, bw, bh, f(j), ` stroke="${FARBEN.karte}"`);
+        if (bw >= 34 && bh >= 14) {
+          s += t(x + bw / 2, y + bh / 2 + 3.8, `${zahl(Math.round((reihe.werte[i] / summe) * 100))} %`, { gr: 10.5, farbe: textAuf(f(j)), anker: 'middle', fett: 600 });
+        }
+        x += bw;
+      });
+    });
+    return s;
+  },
+
+  flaechen(b, bsp, f) {
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    const ax = achse(Math.max(...bsp.reihen.flatMap((x) => x.werte)), b.hoehe - k.y - 52);
+    const fl = flaeche(b, k.y + 26, ax);
+    if (zuKlein(fl)) return s;
+    s += legende(bsp.reihen.map((x, i) => [x.name, f(i)]), (fl.x0 + fl.x1) / 2, k.y + 8);
+    s += gitter(fl, ax);
+    const slot = (fl.x1 - fl.x0) / bsp.kategorien.length;
+    bsp.reihen.forEach((reihe, j) => {
+      const punkte = reihe.werte.map((v, i) => [fl.x0 + slot * (i + 0.5), fl.y1 - (v / ax.oben) * (fl.y1 - fl.y0)]);
+      const pfad = glatt(punkte);
+      s += `<path d="${pfad} L${r(punkte.at(-1)[0])} ${r(fl.y1)} L${r(punkte[0][0])} ${r(fl.y1)} Z" fill="${f(j)}" fill-opacity="${j === 0 ? 0.22 : 0.4}"/>`;
+      s += `<path d="${pfad}" fill="none" stroke="${f(j)}" stroke-width="2" stroke-linecap="round"/>`;
+    });
+    return s + kategorien(fl, bsp.kategorien);
+  },
+
+  wasserfall(b, bsp, f) {
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    const farbe = { summe: f(0), plus: FARBEN.balkenNeben, minus: '#AAA9A8' }; // Blau 350 / Anthrazit 350
+    let stand = bsp.start.wert;
+    const saeulen = [{ von: 0, bis: stand, art: 'summe', name: bsp.start.name, text: zahl(stand) }];
+    for (const x of bsp.schritte) {
+      saeulen.push({ von: stand, bis: stand + x.wert, art: x.wert >= 0 ? 'plus' : 'minus', name: x.name, text: (x.wert >= 0 ? '+' : '−') + zahl(Math.abs(x.wert)) });
+      stand += x.wert;
+    }
+    saeulen.push({ von: 0, bis: stand, art: 'summe', name: bsp.ende, text: zahl(stand) });
+    const ax = achse(Math.max(...saeulen.map((x) => Math.max(x.von, x.bis))), b.hoehe - k.y - 52);
+    const fl = flaeche(b, k.y + 26, ax);
+    if (zuKlein(fl)) return s;
+    s += legende([['Anstieg', farbe.plus], ['Rückgang', farbe.minus], ['Gesamt', farbe.summe]], (fl.x0 + fl.x1) / 2, k.y + 8);
+    s += gitter(fl, ax);
+    const slot = (fl.x1 - fl.x0) / saeulen.length;
+    const bw = slot * 0.62;
+    const yv = (v) => fl.y1 - (v / ax.oben) * (fl.y1 - fl.y0);
+    saeulen.forEach((x, i) => {
+      const links = fl.x0 + i * slot + (slot - bw) / 2;
+      const oben = yv(Math.max(x.von, x.bis));
+      s += rechteck(links, oben, bw, yv(Math.min(x.von, x.bis)) - oben, farbe[x.art]);
+      if (slot >= 34) s += t(links + bw / 2, oben - 5, x.text, { gr: 10, farbe: FARBEN.text, fett: 600, anker: 'middle' });
+      if (i < saeulen.length - 1) {
+        s += `<line x1="${r(links + bw)}" x2="${r(links + slot)}" y1="${r(yv(x.bis))}" y2="${r(yv(x.bis))}" stroke="${FARBEN.grau}" stroke-dasharray="2 2"/>`;
+      }
+    });
+    return s + kategorien(fl, saeulen.map((x) => x.name));
+  },
+
+  treemap(b, bsp, f) {
+    const { breite: w, hoehe: h } = b;
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    if (w - 36 < 40 || h - k.y - 14 < 30) return s;
+    const summe = bsp.werte.reduce((a, v) => a + v, 0) || 1;
+    // Eigene Folge in Blau- und Neutraltönen, damit sich bei vielen Feldern keine Farbe wiederholt.
+    const folge = [f(0), ...STUFEN.slice(1), '#D2D1D0', '#AAA9A8', '#EBEAE9'];
+    const fk = (i) => folge[i % folge.length];
+    kacheln(bsp.werte, 18, k.y + 2, w - 36, h - k.y - 16).forEach(([x, y, kw, kh], i) => {
+      s += rechteck(x, y, kw, kh, fk(i), ` stroke="${FARBEN.karte}" stroke-width="2"`);
+      const farbe = textAuf(fk(i));
+      if (kw >= 40 && kh >= 22) s += t(x + 8, y + 17, bsp.kategorien[i], { gr: 11.5, farbe, fett: 600, maxw: kw - 16 });
+      if (kw >= 40 && kh >= 40) s += t(x + 8, y + 33, `${zahl(Math.round((bsp.werte[i] / summe) * 100))} %`, { gr: 11, farbe, maxw: kw - 16 });
+    });
+    return s;
+  },
+
+  trichter(b, bsp, f) {
+    const { breite: w, hoehe: h } = b;
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    const lw = Math.min(130, w * 0.3);
+    const x0 = 18 + lw + 10;
+    const x1 = w - 18 - 78;
+    const y0 = k.y + 2;
+    const y1 = h - 12;
+    if (x1 - x0 < 30 || y1 - y0 < 20) return s;
+    const stufen = [f(0), ...STUFEN.slice(1)];
+    const erster = bsp.werte[0] || 1;
+    const zh = (y1 - y0) / bsp.werte.length;
+    const bh = Math.min(26, zh * 0.74);
+    const mitte = (x0 + x1) / 2;
+    bsp.werte.forEach((v, i) => {
+      const y = y0 + i * zh + (zh - bh) / 2;
+      const bw = Math.max(2, (v / erster) * (x1 - x0));
+      s += t(18, y + bh / 2 + 4, bsp.kategorien[i], { gr: 12, farbe: FARBEN.text, maxw: lw });
+      s += rechteck(mitte - bw / 2, y, bw, bh, stufen[Math.min(i, stufen.length - 1)], ` rx="3"`);
+      s += `<text x="${r(w - 18)}" y="${r(y + bh / 2 + 4)}" font-family="${SCHRIFT}" font-size="12" fill="${FARBEN.text}" text-anchor="end" font-weight="600">${zahl(v)} <tspan font-weight="400" fill="${FARBEN.grau}">${zahl(Math.round((v / erster) * 100))} %</tspan></text>`;
+    });
+    return s;
+  },
+
+  punkt(b, bsp, f) {
+    const { breite: w, hoehe: h } = b;
+    const k = kopf(b);
+    let s = karte(b) + k.s;
+    const axY = achse(Math.max(...bsp.punkte.map((p) => p[1])), h - k.y - 70);
+    const axX = achse(Math.max(...bsp.punkte.map((p) => p[0])), 200);
+    const fl = { x0: 18 + breiteLabels(axY.werte) + 8, x1: w - 26, y0: k.y + 22, y1: h - 44 };
+    if (zuKlein(fl)) return s;
+    s += t(18, k.y + 8, bsp.achseY, { gr: 10.5, farbe: FARBEN.grau, fett: 600, maxw: w - 36 });
+    s += gitter(fl, axY);
+    for (const v of axX.werte) {
+      const x = fl.x0 + (v / axX.oben) * (fl.x1 - fl.x0);
+      s += `<line x1="${r(x)}" x2="${r(x)}" y1="${r(fl.y0)}" y2="${r(fl.y1)}" stroke="${FARBEN.gitter}"/>`;
+      s += t(x, fl.y1 + 15, zahl(v), { anker: 'middle' });
+    }
+    s += t((fl.x0 + fl.x1) / 2, h - 10, bsp.achseX, { gr: 10.5, farbe: FARBEN.grau, fett: 600, anker: 'middle', maxw: w - 36 });
+    for (const [px, py] of bsp.punkte) {
+      const x = fl.x0 + (px / axX.oben) * (fl.x1 - fl.x0);
+      const y = fl.y1 - (py / axY.oben) * (fl.y1 - fl.y0);
+      s += `<circle cx="${r(x)}" cy="${r(y)}" r="5" fill="${f(0)}" fill-opacity="0.75" stroke="${FARBEN.karte}"/>`;
+    }
+    return s;
+  },
 };
 
 /** Kürzt Texte mit data-maxw, die nicht passen, mit „…“. */
@@ -402,7 +666,7 @@ export function zeichneSeite(svg, mockup, daten, auswahl) {
 
   for (const b of mockup.bausteine) {
     const k = katalog[b.typ];
-    const f = farbfolge(b, b.typ === 'ring' ? palette.anteilfarben : palette.datenfarben);
+    const f = farbfolge(b, ANTEILE.includes(b.typ) ? palette.anteilfarben : palette.datenfarben);
     const fehlt = brauchtKennzahl(b.typ) && !b.kennzahl.trim();
     const gewaehlt = b.id === auswahl;
     const label = `${k.name}: ${b.titel}${fehlt ? ' – Kennzahl fehlt' : ''}${b.notiz.trim() ? ' – mit Notiz' : ''}. Position ${b.x}, ${b.y}. Größe ${b.breite} × ${b.hoehe}.`;

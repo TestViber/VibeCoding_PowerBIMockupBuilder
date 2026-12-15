@@ -44,3 +44,4 @@ Status: Prototyp (Schulung), nur erfundene Testdaten. Fachliche Vorgaben: `BESCH
 - `daten.json` lässt sich bei Öffnen per Doppelklick (file://) nicht laden → immer über den lokalen Webserver starten.
 - Beim PNG-Export müssen Schriften und Farben im SVG als Attribute stehen, sonst fehlen sie im Bild.
 - `beispiele/6-…` und `beispiele/7-…` sind absichtlich kaputt (Testfall 8).
+- Neuer Bausteintyp: Eintrag mit `beispiel` in `daten.json` → `bausteinkatalog`, Zeichner in `js/bausteine.js` (`ZEICHNER`), Standardgröße in `js/app.js` (`STANDARDGROESSE`), ggf. `OHNE_KENNZAHL` in `js/zustand.js`; danach BESCHREIBUNG und TESTFAELLE ergänzen.

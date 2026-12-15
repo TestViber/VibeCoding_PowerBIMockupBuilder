@@ -15,3 +15,4 @@ Beispieldateien zum Öffnen liegen in `beispiele/`.
 | 8 | Datei öffnen, die kein gültiges Mockup ist (`beispiele/6-…`, `beispiele/7-…`) | Verständliche Fehlermeldung; das aktuelle Mockup bleibt erhalten | |
 | 9 | Abgestimmtes Mockup öffnen (`beispiele/1-…`) und einen Baustein verschieben | Status springt auf „Entwurf“, Hinweis erscheint | |
 | 10 | Nur mit der Tastatur: Baustein einfügen, verschieben, Größe ändern, Kennzahl eintragen, löschen | Alles geht ohne Maus; Löschen erst nach Rückfrage | |
+| 11 | Beispiel `beispiele/8-…` öffnen; jedes weitere Visual (Mehrzeilige Karte, Messgerät, gestapelte Säulen, 100 % Balken, Fläche, Wasserfall, Treemap, Trichter, Punkt) einfügen und sehr klein sowie seitenfüllend ziehen | Alle erscheinen mit Beispieldaten im Gewobag-Design; bei kleiner Größe bleibt nur der Titel, die Seite bricht nicht; PNG-Export zeigt sie wie am Bildschirm | |

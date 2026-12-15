@@ -16,6 +16,8 @@ const svg = $('seite');
 const STANDARDGROESSE = {
   kpi: [280, 140], saeule: [480, 280], balken: [400, 256], linie: [480, 280], kombi: [480, 280],
   ring: [360, 240], tabelle: [400, 240], matrix: [400, 200], datenschnitt: [264, 56], text: [600, 48],
+  karten: [560, 152], messgeraet: [304, 208], saeuleStapel: [480, 280], balken100: [480, 232], flaechen: [480, 280],
+  wasserfall: [480, 280], treemap: [400, 256], trichter: [400, 256], punkt: [400, 280],
 };
 
 // --- Meldungen ---

@@ -75,6 +75,51 @@
       }
     },
     {
+      "typ": "karten",
+      "name": "Mehrzeilige Karte",
+      "beispiel": {
+        "titel": "Bestand auf einen Blick",
+        "eintraege": [
+          {
+            "titel": "Wohnungen",
+            "wert": "12.500",
+            "vergleich": "↑ 1,2 %",
+            "trend": "positiv"
+          },
+          {
+            "titel": "Leerstand",
+            "wert": "2,4 %",
+            "vergleich": "↓ 0,3 Pp.",
+            "trend": "positiv"
+          },
+          {
+            "titel": "Neuvermietungen",
+            "wert": "818",
+            "vergleich": "↑ 6 %",
+            "trend": "positiv"
+          },
+          {
+            "titel": "Offene Anfragen",
+            "wert": "1.140",
+            "vergleich": "↑ 4 %",
+            "trend": "negativ"
+          }
+        ]
+      }
+    },
+    {
+      "typ": "messgeraet",
+      "name": "Messgerät (Zielwert)",
+      "beispiel": {
+        "titel": "Erledigungsquote Reparaturen",
+        "wert": 86,
+        "ziel": 90,
+        "min": 0,
+        "max": 100,
+        "einheit": " %"
+      }
+    },
+    {
       "typ": "saeule",
       "name": "Säulendiagramm",
       "beispiel": {
@@ -89,6 +134,28 @@
       }
     },
     {
+      "typ": "saeuleStapel",
+      "name": "Gestapeltes Säulendiagramm",
+      "beispiel": {
+        "titel": "Wohnungen je Bezirk nach Baualter",
+        "kategorien": ["Bezirk A", "Bezirk B", "Bezirk C", "Bezirk D", "Bezirk E"],
+        "reihen": [
+          {
+            "name": "vor 1950",
+            "werte": [2600, 1900, 1400, 900, 600]
+          },
+          {
+            "name": "1950–1990",
+            "werte": [3800, 2900, 2500, 2100, 1300]
+          },
+          {
+            "name": "nach 1990",
+            "werte": [1800, 1600, 1200, 900, 800]
+          }
+        ]
+      }
+    },
+    {
       "typ": "balken",
       "name": "Balkendiagramm",
       "beispiel": {
@@ -98,6 +165,32 @@
           {
             "name": "Anfragen",
             "werte": [420, 310, 180, 90]
+          }
+        ]
+      }
+    },
+    {
+      "typ": "balken100",
+      "name": "100 % gestapelte Balken",
+      "beispiel": {
+        "titel": "Kanal der Anfragen je Thema",
+        "kategorien": ["Schaden", "Betriebskosten", "Vertrag", "Sonstiges"],
+        "reihen": [
+          {
+            "name": "App",
+            "werte": [52, 38, 30, 44]
+          },
+          {
+            "name": "Telefon",
+            "werte": [28, 30, 34, 26]
+          },
+          {
+            "name": "E-Mail",
+            "werte": [14, 24, 26, 20]
+          },
+          {
+            "name": "Brief",
+            "werte": [6, 8, 10, 10]
           }
         ]
       }
@@ -121,6 +214,24 @@
       }
     },
     {
+      "typ": "flaechen",
+      "name": "Flächendiagramm",
+      "beispiel": {
+        "titel": "Offene Anfragen je Monat",
+        "kategorien": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+        "reihen": [
+          {
+            "name": "Offen",
+            "werte": [180, 210, 195, 240, 220, 205, 190, 175, 200, 230, 250, 215]
+          },
+          {
+            "name": "Davon älter 14 Tage",
+            "werte": [40, 52, 47, 66, 58, 50, 44, 38, 49, 61, 70, 55]
+          }
+        ]
+      }
+    },
+    {
       "typ": "kombi",
       "name": "Kombidiagramm",
       "beispiel": {
@@ -137,12 +248,83 @@
       }
     },
     {
+      "typ": "wasserfall",
+      "name": "Wasserfalldiagramm",
+      "beispiel": {
+        "titel": "Entwicklung Leerstand",
+        "start": {
+          "name": "Januar",
+          "wert": 480
+        },
+        "schritte": [
+          {
+            "name": "Kündigungen",
+            "wert": 220
+          },
+          {
+            "name": "Neuvermietungen",
+            "wert": -260
+          },
+          {
+            "name": "Sanierung",
+            "wert": 40
+          },
+          {
+            "name": "Rückgaben",
+            "wert": -60
+          }
+        ],
+        "ende": "Dezember"
+      }
+    },
+    {
       "typ": "ring",
       "name": "Ringdiagramm",
       "beispiel": {
         "titel": "Kanal der Anfragen",
         "kategorien": ["App", "Telefon", "E-Mail", "Brief"],
         "werte": [48, 27, 17, 8]
+      }
+    },
+    {
+      "typ": "treemap",
+      "name": "Treemap",
+      "beispiel": {
+        "titel": "Instandhaltung nach Gewerk",
+        "kategorien": ["Sanitär", "Elektro", "Heizung", "Fenster und Türen", "Dach", "Sonstiges"],
+        "werte": [34, 22, 18, 12, 8, 6]
+      }
+    },
+    {
+      "typ": "trichter",
+      "name": "Trichterdiagramm",
+      "beispiel": {
+        "titel": "Vom Interesse zum Mietvertrag",
+        "kategorien": ["Anfragen", "Besichtigungen", "Bewerbungen", "Zusagen", "Mietverträge"],
+        "werte": [1000, 620, 410, 240, 200]
+      }
+    },
+    {
+      "typ": "punkt",
+      "name": "Punktdiagramm",
+      "beispiel": {
+        "titel": "Objektgröße und Anfragen",
+        "achseX": "Einheiten je Objekt",
+        "achseY": "Anfragen je 100 Einheiten",
+        "punkte": [
+          [40, 9],
+          [64, 12],
+          [86, 8],
+          [110, 15],
+          [120, 11],
+          [150, 18],
+          [180, 13],
+          [200, 21],
+          [240, 16],
+          [260, 24],
+          [300, 19],
+          [340, 27]
+        ]
       }
     },
     {
@@ -553,6 +735,163 @@
           "filter": "Nur Außenflächen ≥ 50 m²",
           "notiz": "",
           "farbe": "#3ABDD8"
+        }
+      ]
+    },
+    "weitereVisuals": {
+      "version": 1,
+      "steckbrief": {
+        "berichtstitel": "Instandhaltung und Vermietung (Beispiel)",
+        "fachbereich": "Fachbereich Bestandsmanagement (Beispiel)",
+        "ziel": "Zeigt alle weiteren Visuals des Bausteinkatalogs auf einer Seite.",
+        "zielgruppe": "Bereichsleitung",
+        "status": "Entwurf",
+        "abgestimmtAm": null
+      },
+      "seite": {
+        "format": "16:9",
+        "raster": 8
+      },
+      "bausteine": [
+        {
+          "id": "b1",
+          "typ": "text",
+          "x": 16,
+          "y": 16,
+          "breite": 600,
+          "hoehe": 48,
+          "titel": "Instandhaltung und Vermietung",
+          "kennzahl": "",
+          "dimension": "",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b2",
+          "typ": "karten",
+          "x": 16,
+          "y": 80,
+          "breite": 624,
+          "hoehe": 152,
+          "titel": "Bestand auf einen Blick",
+          "kennzahl": "Wohnungen, Leerstand, Neuvermietungen, offene Anfragen",
+          "dimension": "",
+          "filter": "Stichtag: Monatsende",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b3",
+          "typ": "messgeraet",
+          "x": 656,
+          "y": 80,
+          "breite": 288,
+          "hoehe": 152,
+          "titel": "Erledigungsquote Reparaturen",
+          "kennzahl": "Erledigt in Frist in %",
+          "dimension": "",
+          "filter": "Ziel 90 %",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b4",
+          "typ": "trichter",
+          "x": 960,
+          "y": 80,
+          "breite": 304,
+          "hoehe": 232,
+          "titel": "Vom Interesse zum Mietvertrag",
+          "kennzahl": "Anzahl Vorgänge",
+          "dimension": "Prozessschritt",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b5",
+          "typ": "saeuleStapel",
+          "x": 16,
+          "y": 248,
+          "breite": 464,
+          "hoehe": 232,
+          "titel": "Wohnungen nach Baualter",
+          "kennzahl": "Anzahl Wohnungen",
+          "dimension": "Bezirk",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b6",
+          "typ": "wasserfall",
+          "x": 496,
+          "y": 248,
+          "breite": 448,
+          "hoehe": 232,
+          "titel": "Entwicklung Leerstand",
+          "kennzahl": "Leerstehende Wohnungen",
+          "dimension": "Ursache",
+          "filter": "Jahr 2026",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b7",
+          "typ": "treemap",
+          "x": 960,
+          "y": 328,
+          "breite": 304,
+          "hoehe": 184,
+          "titel": "Instandhaltung nach Gewerk",
+          "kennzahl": "Kosten in %",
+          "dimension": "Gewerk",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b8",
+          "typ": "balken100",
+          "x": 16,
+          "y": 496,
+          "breite": 464,
+          "hoehe": 208,
+          "titel": "Kanal der Anfragen je Thema",
+          "kennzahl": "Anteil Anfragen in %",
+          "dimension": "Thema, Kanal",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b9",
+          "typ": "flaechen",
+          "x": 496,
+          "y": 496,
+          "breite": 448,
+          "hoehe": 208,
+          "titel": "Offene Anfragen je Monat",
+          "kennzahl": "Offene Anfragen",
+          "dimension": "Monat",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b10",
+          "typ": "punkt",
+          "x": 960,
+          "y": 528,
+          "breite": 304,
+          "hoehe": 176,
+          "titel": "Objektgröße und Anfragen",
+          "kennzahl": "Anfragen je 100 Einheiten",
+          "dimension": "Objekt",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
         }
       ]
     }
