@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "steckbrief": {
+    "berichtstitel": "Entwurf ohne Ziel (Beispiel)",
+    "fachbereich": "Fachbereich Bestand (Beispiel)",
+    "ziel": "",
+    "zielgruppe": "",
+    "status": "Entwurf",
+    "abgestimmtAm": null
+  },
+  "seite": {
+    "format": "16:9",
+    "raster": 8
+  },
+  "bausteine": [
+    {
+      "id": "b1",
+      "typ": "saeule",
+      "x": 16,
+      "y": 16,
+      "breite": 600,
+      "hoehe": 300,
+      "titel": "Instandhaltung je Objekt",
+      "kennzahl": "",
+      "dimension": "",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b2",
+      "typ": "tabelle",
+      "x": 640,
+      "y": 16,
+      "breite": 620,
+      "hoehe": 300,
+      "titel": "Offene Aufträge",
+      "kennzahl": "Anzahl offene Aufträge",
+      "dimension": "Objekt",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    }
+  ]
+}

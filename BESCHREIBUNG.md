@@ -37,7 +37,7 @@ Baustein (je Visual):
 |------|----------|--------|
 | Typ | Ja | Liste aus dem Bausteinkatalog |
 | Titel | Ja | Text, höchstens 80 Zeichen, vorbelegt mit dem Typnamen |
-| Kennzahl | Ja, für „Abgestimmt“ | Text, höchstens 100 Zeichen, z. B. „Leerstandsquote in %“ |
+| Kennzahl | Ja, für „Abgestimmt“ (außer Textfeld und Datenschnitt) | Text, höchstens 100 Zeichen, z. B. „Leerstandsquote in %“ |
 | Dimension / Zeitachse | Nein | Text, höchstens 100 Zeichen, z. B. „Monat“, „Bezirk“ |
 | Filter | Nein | Text, höchstens 100 Zeichen |
 | Notiz | Nein | Text, höchstens 500 Zeichen |
@@ -49,8 +49,8 @@ Bausteinkatalog Version 1 (jeweils mit erfundenen Beispieldaten): KPI-Karte, Sä
 ## Regeln
 - Wenn ein Baustein auf die Seite gezogen wird, dann erscheint er mit Beispieldaten und Beispielbeschriftungen im Gewobag-Design.
 - Wenn ein Baustein verschoben oder in der Größe geändert wird, dann rastet er am Raster ein und bleibt vollständig innerhalb der Seite.
-- Wenn der Status auf „Abgestimmt“ gesetzt werden soll und Berichtstitel, Fachbereich, Ziel oder bei einem Baustein die Kennzahl fehlt, dann nennt ein Hinweis, was fehlt, und der Status bleibt „Entwurf“.
-- Wenn ein Baustein keine Kennzahl hat, dann ist er auf der Seite sichtbar markiert.
+- Wenn der Status auf „Abgestimmt“ gesetzt werden soll und Berichtstitel, Fachbereich, Ziel oder bei einem Baustein mit Daten die Kennzahl fehlt, dann nennt ein Hinweis, was fehlt, und der Status bleibt „Entwurf“. Textfeld und Datenschnitt brauchen keine Kennzahl.
+- Wenn ein Baustein mit Daten keine Kennzahl hat, dann ist er auf der Seite sichtbar markiert (nicht im PNG-Export).
 - Wenn ein abgestimmtes Mockup geändert wird, dann springt der Status auf „Entwurf“ zurück.
 - Wenn eine Farbe gewählt wird, dann nur aus der Gewobag-Palette.
 - Wenn ein Baustein gelöscht werden soll, dann erst nach Rückfrage.
@@ -82,7 +82,12 @@ Design: Farben aus der Gewobag-UI-Farbpalette (Primär 006678, 0391A9, 3ABDD8, 8
 - Den Bausteinkatalog mit Beispieldaten, z. B. KPI „Leerstandsquote 2,4 %“, Säulen „Wohnungen je Bezirk“, Linie „Anfragen je Monat Jan–Dez“, Tabelle „Objekt A bis E“.
 - Ein vollständiges Beispiel-Mockup mit sechs Bausteinen und Status „Abgestimmt“.
 - Ein unvollständiges Beispiel-Mockup: ein Baustein ohne Kennzahl, Ziel leer, Status „Entwurf“.
+- Ein Beispiel-Mockup mit allen Bausteintypen, Status „Entwurf“.
+- Ein zweites unvollständiges Beispiel-Mockup: Fachbereich leer, zwei Bausteine ohne Kennzahl.
+- Ein Beispiel-Mockup mit Sonderzeichen (ä, ö, ü, ß, „“, –, €, m²) und abgekürzten Titeln, Status „Abgestimmt“.
 - Eine absichtlich fehlerhafte Datei zum Testen des Öffnens.
+
+Alle Beispiele liegen zusätzlich als einzelne Dateien im Ordner `beispiele/` und lassen sich mit „Öffnen“ laden.
 
 ## Fertig, wenn
 - Alle acht Testfälle in TESTFAELLE.md sind bestanden.
@@ -91,3 +96,19 @@ Design: Farben aus der Gewobag-UI-Farbpalette (Primär 006678, 0391A9, 3ABDD8, 8
 - Der PNG-Export entspricht der Ansicht am Bildschirm.
 - Es kommen nur Farben der Gewobag-Palette vor.
 - Die Seite lädt nichts von fremden Servern.
+
+## Entscheidungen zu den Rückfragen (Stand 15.12.2026)
+Vorläufig von Claude Code festgelegt, weil die Rückfragen offen waren. Bitte prüfen und bei Bedarf ändern.
+1. Kennzahl-Pflicht gilt nur für Bausteine mit Daten (KPI, Diagramme, Tabelle, Matrix). Textfeld und Datenschnitt sind ausgenommen.
+2. Titel: Das Feld nimmt höchstens 80 Zeichen an. Testfall 5 ist entsprechend angepasst.
+3. Ein neuer Baustein zeigt die Beispieldaten aus `daten.json`; der Titel ist mit dem Typnamen vorbelegt (Textfeld: „Überschrift“).
+4. Der PNG-Export zeigt nur den Bericht: ohne Raster, Auswahlrahmen und Markierung „Kennzahl fehlt“.
+5. Die Dateien aus dem Startpaket liegen im Repository; die Testdaten umfassen fünf Mockups (zwei unvollständig) und eine fehlerhafte Datei.
+
+Weitere Festlegungen:
+- Berichtsseite 1280 × 720 Punkte, Raster 8. Bausteine dürfen sich überlappen. Mindestgröße 48 × 40.
+- Tastatur: Tab wählt einen Baustein, Pfeiltasten verschieben, Umschalt + Pfeiltasten ändern die Größe (je 8 Punkte), Eingabetaste springt zu den Angaben, Entf löscht nach Rückfrage, Esc hebt die Auswahl auf.
+- Jede inhaltliche Änderung (auch Verschieben) setzt „Abgestimmt“ auf „Entwurf“ zurück und löscht das Datum „Abgestimmt am“.
+- Farbauswahl je Baustein: Petrol 006678, Blau 0391A9, Türkis 3ABDD8, Hellblau 81D0E4, Aubergine 884B79, Anthrazit 3B3B38, Grau AAA9A8 oder „Automatisch“. Bei mehreren Reihen beginnt die Reihenfolge mit der gewählten Farbe, danach folgen die Datenfarben.
+- Hinweisfarben (Fehler E03355, Warnung ECC900) und die Abstufungen aus `daten.json` gelten als Teil der Palette.
+- Speichern und Export laden eine Datei herunter; der Dateiname leitet sich aus dem Berichtstitel ab.

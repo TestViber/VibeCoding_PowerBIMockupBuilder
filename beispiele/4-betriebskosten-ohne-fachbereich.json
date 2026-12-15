@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "steckbrief": {
+    "berichtstitel": "Betriebskosten-Monitor (Beispiel)",
+    "fachbereich": "",
+    "ziel": "Abweichungen der Betriebskosten je Objekt früh erkennen.",
+    "zielgruppe": "",
+    "status": "Entwurf",
+    "abgestimmtAm": null
+  },
+  "seite": {
+    "format": "16:9",
+    "raster": 8
+  },
+  "bausteine": [
+    {
+      "id": "b1",
+      "typ": "kpi",
+      "x": 16,
+      "y": 16,
+      "breite": 280,
+      "hoehe": 140,
+      "titel": "Abweichung gesamt",
+      "kennzahl": "",
+      "dimension": "",
+      "filter": "",
+      "notiz": "Kennzahl noch mit dem Fachbereich klären",
+      "farbe": null
+    },
+    {
+      "id": "b2",
+      "typ": "linie",
+      "x": 312,
+      "y": 16,
+      "breite": 600,
+      "hoehe": 300,
+      "titel": "Kosten je Monat",
+      "kennzahl": "",
+      "dimension": "Monat",
+      "filter": "",
+      "notiz": "",
+      "farbe": "#0391A9"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "steckbrief": {
+    "berichtstitel": "Anfragen-Monitor (Beispiel)",
+    "fachbereich": "Fachbereich Kundenservice (Beispiel)",
+    "ziel": "Überblick über Anfragen nach Kanal, Thema und Bezirk für die Teamleitungen.",
+    "zielgruppe": "Teamleitungen",
+    "status": "Entwurf",
+    "abgestimmtAm": null
+  },
+  "seite": {
+    "format": "16:9",
+    "raster": 8
+  },
+  "bausteine": [
+    {
+      "id": "b1",
+      "typ": "text",
+      "x": 16,
+      "y": 16,
+      "breite": 520,
+      "hoehe": 48,
+      "titel": "Anfragen-Monitor",
+      "kennzahl": "",
+      "dimension": "",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b2",
+      "typ": "datenschnitt",
+      "x": 1016,
+      "y": 16,
+      "breite": 248,
+      "hoehe": 56,
+      "titel": "Bezirk",
+      "kennzahl": "",
+      "dimension": "Bezirk",
+      "filter": "",
+      "notiz": "Mehrfachauswahl gewünscht",
+      "farbe": null
+    },
+    {
+      "id": "b3",
+      "typ": "kombi",
+      "x": 16,
+      "y": 80,
+      "breite": 616,
+      "hoehe": 264,
+      "titel": "Neuvermietungen und Quote",
+      "kennzahl": "Anzahl Neuvermietungen; Quote in %",
+      "dimension": "Monat",
+      "filter": "Erstes Halbjahr",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b4",
+      "typ": "ring",
+      "x": 648,
+      "y": 80,
+      "breite": 304,
+      "hoehe": 264,
+      "titel": "Kanal der Anfragen",
+      "kennzahl": "Anteil Anfragen in %",
+      "dimension": "Kanal",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b5",
+      "typ": "balken",
+      "x": 968,
+      "y": 80,
+      "breite": 296,
+      "hoehe": 264,
+      "titel": "Anfragen nach Thema",
+      "kennzahl": "Anzahl Anfragen",
+      "dimension": "Thema",
+      "filter": "",
+      "notiz": "",
+      "farbe": "#884B79"
+    },
+    {
+      "id": "b6",
+      "typ": "matrix",
+      "x": 16,
+      "y": 360,
+      "breite": 616,
+      "hoehe": 200,
+      "titel": "Anfragen nach Bezirk und Quartal",
+      "kennzahl": "Anzahl Anfragen",
+      "dimension": "Bezirk × Quartal",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b7",
+      "typ": "tabelle",
+      "x": 648,
+      "y": 360,
+      "breite": 616,
+      "hoehe": 200,
+      "titel": "Objekte im Überblick",
+      "kennzahl": "Einheiten; Leerstand",
+      "dimension": "Objekt",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    }
+  ]
+}

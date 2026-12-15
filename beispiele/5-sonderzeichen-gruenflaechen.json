@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "steckbrief": {
+    "berichtstitel": "Größenübersicht Grünflächen – Prüfung „Außenanlagen“ (Beispiel)",
+    "fachbereich": "Fachbereich Außenanlagen & Grün (Beispiel)",
+    "ziel": "Flächengrößen, Pflegeaufwand und Mängel der Außenanlagen übersichtlich darstellen; Maße in m², Beträge in €.",
+    "zielgruppe": "Objektbetreuung",
+    "status": "Abgestimmt",
+    "abgestimmtAm": "2026-12-10"
+  },
+  "seite": {
+    "format": "16:9",
+    "raster": 8
+  },
+  "bausteine": [
+    {
+      "id": "b1",
+      "typ": "text",
+      "x": 16,
+      "y": 16,
+      "breite": 800,
+      "hoehe": 48,
+      "titel": "Größenübersicht Grünflächen – Außenanlagen & Spielplätze",
+      "kennzahl": "",
+      "dimension": "",
+      "filter": "",
+      "notiz": "",
+      "farbe": "#884B79"
+    },
+    {
+      "id": "b2",
+      "typ": "kpi",
+      "x": 16,
+      "y": 80,
+      "breite": 160,
+      "hoehe": 120,
+      "titel": "Grünfläche gesamt in m² – Stand Frühjahrsbegehung",
+      "kennzahl": "Fläche in m²",
+      "dimension": "",
+      "filter": "",
+      "notiz": "Maße aus Lageplänen (fiktiv)",
+      "farbe": null
+    },
+    {
+      "id": "b3",
+      "typ": "saeule",
+      "x": 192,
+      "y": 80,
+      "breite": 600,
+      "hoehe": 288,
+      "titel": "Pflegeaufwand je Größenklasse (ä, ö, ü, ß)",
+      "kennzahl": "Pflegestunden pro Jahr",
+      "dimension": "Größenklasse",
+      "filter": "Nur Außenflächen ≥ 50 m²",
+      "notiz": "",
+      "farbe": "#3ABDD8"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "steckbrief": {
+    "berichtstitel": "Vermietungscockpit (Beispiel)",
+    "fachbereich": "Fachbereich Vermietung (Beispiel)",
+    "ziel": "Monatlicher Überblick über Leerstand und Neuvermietungen für die Bereichsleitung.",
+    "zielgruppe": "Bereichsleitung",
+    "status": "Abgestimmt",
+    "abgestimmtAm": "2026-12-15"
+  },
+  "seite": {
+    "format": "16:9",
+    "raster": 8
+  },
+  "bausteine": [
+    {
+      "id": "b1",
+      "typ": "text",
+      "x": 16,
+      "y": 16,
+      "breite": 600,
+      "hoehe": 48,
+      "titel": "Vermietungscockpit",
+      "kennzahl": "",
+      "dimension": "",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b2",
+      "typ": "kpi",
+      "x": 16,
+      "y": 80,
+      "breite": 280,
+      "hoehe": 140,
+      "titel": "Leerstandsquote",
+      "kennzahl": "Leerstandsquote in %",
+      "dimension": "Monat",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b3",
+      "typ": "kpi",
+      "x": 312,
+      "y": 80,
+      "breite": 280,
+      "hoehe": 140,
+      "titel": "Neuvermietungen",
+      "kennzahl": "Anzahl Neuvermietungen",
+      "dimension": "Monat",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b4",
+      "typ": "datenschnitt",
+      "x": 1000,
+      "y": 16,
+      "breite": 264,
+      "hoehe": 56,
+      "titel": "Bezirk",
+      "kennzahl": "Bezirk (Auswahl)",
+      "dimension": "",
+      "filter": "",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b5",
+      "typ": "linie",
+      "x": 16,
+      "y": 240,
+      "breite": 620,
+      "hoehe": 300,
+      "titel": "Anfragen je Monat",
+      "kennzahl": "Anzahl Anfragen",
+      "dimension": "Monat",
+      "filter": "Jahr 2025 und 2026",
+      "notiz": "",
+      "farbe": null
+    },
+    {
+      "id": "b6",
+      "typ": "saeule",
+      "x": 652,
+      "y": 240,
+      "breite": 612,
+      "hoehe": 300,
+      "titel": "Wohnungen je Bezirk",
+      "kennzahl": "Anzahl Wohnungen",
+      "dimension": "Bezirk",
+      "filter": "",
+      "notiz": "Sortierung absteigend",
+      "farbe": null
+    }
+  ]
+}

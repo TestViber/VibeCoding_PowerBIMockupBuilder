@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power BI Mockup Builder</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="werkzeugleiste">
+    <h1>Power BI Mockup Builder</h1>
+    <div class="aktionen" role="toolbar" aria-label="Mockup">
+      <button type="button" id="btn-neu">Neu</button>
+      <button type="button" id="btn-oeffnen">Öffnen …</button>
+      <button type="button" id="btn-speichern">Speichern</button>
+      <button type="button" id="btn-png">Als Bild exportieren</button>
+      <input type="file" id="datei" accept=".json,application/json" hidden>
+    </div>
+    <div class="status">
+      <label for="status">Status</label>
+      <select id="status">
+        <option value="Entwurf">Entwurf</option>
+        <option value="Abgestimmt">Abgestimmt</option>
+      </select>
+      <span id="status-datum"></span>
+    </div>
+  </header>
+
+  <div id="meldung" class="meldung" role="status" aria-live="polite"></div>
+  <div id="fehler" class="fehler" role="alert" hidden>
+    <div>
+      <strong id="fehler-titel"></strong>
+      <ul id="fehler-liste"></ul>
+    </div>
+    <button type="button" id="fehler-zu" class="knopf-sekundaer">Schließen</button>
+  </div>
+
+  <main class="arbeitsflaeche">
+    <aside class="leiste" aria-labelledby="leiste-titel">
+      <h2 id="leiste-titel">Bausteine</h2>
+      <p class="hilfe">Auf die Seite ziehen oder anklicken bzw. mit der Eingabetaste einfügen.</p>
+      <ul id="katalog" class="katalog"></ul>
+    </aside>
+
+    <section class="buehne" aria-label="Berichtsseite">
+      <div class="seite-rahmen">
+        <svg id="seite" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Berichtsseite im Format 16:9"></svg>
+      </div>
+      <p class="hilfe tastenhilfe">Baustein anklicken oder mit Tab auswählen · Pfeiltasten: verschieben · Umschalt + Pfeiltasten: Größe ändern · Eingabetaste: Angaben bearbeiten · Entf: löschen · Esc: Auswahl aufheben</p>
+    </section>
+
+    <aside class="eigenschaften" aria-labelledby="eig-titel-ueberschrift">
+      <h2 id="eig-titel-ueberschrift">Steckbrief</h2>
+      <form id="formular" novalidate></form>
+    </aside>
+  </main>
+</body>
+</html>
