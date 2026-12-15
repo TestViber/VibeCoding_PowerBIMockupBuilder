@@ -1,0 +1,93 @@
+# Power BI Mockup Builder
+
+## Ziel
+Ein Data Analyst entwirft im Termin mit dem Fachbereich per Drag & Drop ein Mockup einer Power-BI-Berichtsseite im Gewobag-Design, hält zu jedem Visual die Anforderung fest und speichert das Ergebnis als Datei und Bild.
+
+## Rollen
+- Data Analyst: bedient die Anwendung, legt das Mockup an, platziert Bausteine, erfasst Anforderungen, speichert, exportiert und setzt den Status.
+- Anforderer*in (Fachbereich): nennt Ziel und Kennzahlen, gibt im Termin Feedback und gibt das Mockup frei. Arbeitet in Version 1 nicht selbst in der Anwendung.
+
+## Ablauf und Status
+1. Neues Mockup anlegen und den Steckbrief ausfüllen (Berichtstitel, Fachbereich, Ziel, Zielgruppe).
+2. Bausteine aus der Leiste auf die 16:9-Seite ziehen, verschieben und in der Größe ändern.
+3. Baustein auswählen und Titel, Kennzahl, Dimension, Filter und Notiz erfassen.
+4. Feedback im Termin direkt einarbeiten.
+5. Mockup als Datei (.json) speichern und als Bild (.png) exportieren.
+6. Nach Freigabe den Status auf „Abgestimmt“ setzen.
+
+Mögliche Status: Entwurf (Standard), Abgestimmt.
+Jede Änderung an einem abgestimmten Mockup setzt den Status zurück auf „Entwurf“.
+
+## Angaben
+
+Steckbrief (einmal je Mockup):
+
+| Feld | Pflicht? | Format |
+|------|----------|--------|
+| Berichtstitel | Ja, für „Abgestimmt“ | Text, höchstens 80 Zeichen |
+| Fachbereich | Ja, für „Abgestimmt“ | Text, höchstens 60 Zeichen |
+| Ziel des Berichts | Ja, für „Abgestimmt“ | Text, höchstens 300 Zeichen |
+| Zielgruppe | Nein | Text, höchstens 100 Zeichen |
+| Status | Automatisch | Liste: Entwurf, Abgestimmt |
+| Abgestimmt am | Automatisch | Datum, Anzeige TT.MM.JJJJ, gespeichert nach ISO 8601 |
+
+Baustein (je Visual):
+
+| Feld | Pflicht? | Format |
+|------|----------|--------|
+| Typ | Ja | Liste aus dem Bausteinkatalog |
+| Titel | Ja | Text, höchstens 80 Zeichen, vorbelegt mit dem Typnamen |
+| Kennzahl | Ja, für „Abgestimmt“ | Text, höchstens 100 Zeichen, z. B. „Leerstandsquote in %“ |
+| Dimension / Zeitachse | Nein | Text, höchstens 100 Zeichen, z. B. „Monat“, „Bezirk“ |
+| Filter | Nein | Text, höchstens 100 Zeichen |
+| Notiz | Nein | Text, höchstens 500 Zeichen |
+| Farbe | Nein | Liste: Farben der Gewobag-Palette |
+| Position und Größe | Automatisch | Rasterwerte auf der 16:9-Seite |
+
+Bausteinkatalog Version 1 (jeweils mit erfundenen Beispieldaten): KPI-Karte, Säulendiagramm, Balkendiagramm, Liniendiagramm, Kombidiagramm (Säule + Linie), Ringdiagramm, Tabelle, Matrix, Datenschnitt (Dropdown), Textfeld für Überschriften.
+
+## Regeln
+- Wenn ein Baustein auf die Seite gezogen wird, dann erscheint er mit Beispieldaten und Beispielbeschriftungen im Gewobag-Design.
+- Wenn ein Baustein verschoben oder in der Größe geändert wird, dann rastet er am Raster ein und bleibt vollständig innerhalb der Seite.
+- Wenn der Status auf „Abgestimmt“ gesetzt werden soll und Berichtstitel, Fachbereich, Ziel oder bei einem Baustein die Kennzahl fehlt, dann nennt ein Hinweis, was fehlt, und der Status bleibt „Entwurf“.
+- Wenn ein Baustein keine Kennzahl hat, dann ist er auf der Seite sichtbar markiert.
+- Wenn ein abgestimmtes Mockup geändert wird, dann springt der Status auf „Entwurf“ zurück.
+- Wenn eine Farbe gewählt wird, dann nur aus der Gewobag-Palette.
+- Wenn ein Baustein gelöscht werden soll, dann erst nach Rückfrage.
+- Wenn eine Datei geöffnet wird, die kein gültiges Mockup ist, dann erscheint eine verständliche Fehlermeldung und das aktuelle Mockup bleibt erhalten.
+- Wenn es ungespeicherte Änderungen gibt und die Seite geschlossen wird, dann erscheint eine Warnung.
+
+## Ansichten
+Eine Ansicht mit vier Bereichen:
+- Oben: Werkzeugleiste mit Neu, Öffnen, Speichern, Als Bild exportieren und Status.
+- Links: Bausteinleiste mit dem Katalog.
+- Mitte: Berichtsseite im Format 16:9 mit Raster.
+- Rechts: Eigenschaften. Ohne Auswahl der Steckbrief, bei ausgewähltem Baustein dessen Angaben.
+
+Design: Farben aus der Gewobag-UI-Farbpalette (Primär 006678, 0391A9, 3ABDD8, 81D0E4; Neutral 3B3B38, AAA9A8, EBEAE9; Akzent 884B79; Hintergrund F7F6F5). Datenfarben in dieser Reihenfolge: 006678, 3ABDD8, 884B79, AAA9A8, 81D0E4. Schrift lokal einbinden, keine Google Fonts oder anderen externen Dienste. Bedienung am Desktop; Tastaturbedienung und ausreichende Kontraste.
+
+## Nicht-Ziele
+- Wir bauen ausdrücklich nicht:
+  - echte Daten oder eine Verbindung zu Power BI oder anderen Quellen,
+  - einen Export als Power-BI-Datei (.pbix oder PBIR),
+  - Anmeldung, Datenbank oder gleichzeitige Bearbeitung durch mehrere Personen,
+  - mehr als eine Berichtsseite pro Mockup,
+  - Custom Visuals, KI-Visuals oder Geo-Karten,
+  - Versionsverwaltung oder Kommentarfunktion in der Anwendung,
+  - Bearbeitung auf dem Smartphone,
+  - Arbeit des Fachbereichs direkt in der Anwendung (Version 1).
+
+## Testdaten
+`daten.json` enthält nur erfundene Werte, keine echten Namen oder Daten:
+- Den Bausteinkatalog mit Beispieldaten, z. B. KPI „Leerstandsquote 2,4 %“, Säulen „Wohnungen je Bezirk“, Linie „Anfragen je Monat Jan–Dez“, Tabelle „Objekt A bis E“.
+- Ein vollständiges Beispiel-Mockup mit sechs Bausteinen und Status „Abgestimmt“.
+- Ein unvollständiges Beispiel-Mockup: ein Baustein ohne Kennzahl, Ziel leer, Status „Entwurf“.
+- Eine absichtlich fehlerhafte Datei zum Testen des Öffnens.
+
+## Fertig, wenn
+- Alle acht Testfälle in TESTFAELLE.md sind bestanden.
+- Ein Mockup mit sechs Bausteinen lässt sich in einem Probelauf in unter zehn Minuten erstellen.
+- Eine gespeicherte Datei öffnet sich wieder identisch.
+- Der PNG-Export entspricht der Ansicht am Bildschirm.
+- Es kommen nur Farben der Gewobag-Palette vor.
+- Die Seite lädt nichts von fremden Servern.
