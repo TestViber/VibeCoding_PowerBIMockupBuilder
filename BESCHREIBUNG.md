@@ -50,12 +50,14 @@ Erweiterung des Bausteinkatalogs (Stand 15.12.2026, ebenfalls mit erfundenen Bei
 
 Zusätzlich: Baustein „Gewobag-Logo“ (Bild `bilder/gewobag-logo.png`, braucht keine Kennzahl).
 
+Bausteine ohne Daten (Stand 15.12.2026, brauchen keine Kennzahl): Schaltfläche (Beschriftung = Titel), Seitennavigation (Registerkarten zu Berichtsseiten), Datenschnitt (Kacheln), Datenschnitt (Zeitraum), Bild (Platzhalter), Rechteck (Hintergrund), Trennlinie. Rechtecke liegen immer hinter allen anderen Bausteinen. Die Bausteinleiste ist in Gruppen gegliedert: Kennzahlen, Diagramme, Tabellen, Filter, Text und Bedienung, Gestaltung.
+
 ## Regeln
 - Wenn ein neues Mockup angelegt wird, dann stehen oben links das Gewobag-Logo und daneben ein Textfeld mit dem Berichtstitel bereits auf der Seite. Beide lassen sich verschieben, in der Größe ändern und löschen; das Logo steht auch in der Bausteinleiste.
 - Wenn der Berichtstitel im Steckbrief geändert wird, dann übernimmt das Textfeld ihn, solange es nicht von Hand anders beschriftet wurde. Ohne Berichtstitel zeigt es „Berichtstitel“.
 - Wenn ein Baustein auf die Seite gezogen wird, dann erscheint er mit Beispieldaten und Beispielbeschriftungen im Gewobag-Design.
 - Wenn ein Baustein verschoben oder in der Größe geändert wird, dann rastet er am Raster ein und bleibt vollständig innerhalb der Seite.
-- Wenn der Status auf „Abgestimmt“ gesetzt werden soll und Berichtstitel, Fachbereich, Ziel oder bei einem Baustein mit Daten die Kennzahl fehlt, dann nennt ein Hinweis, was fehlt, und der Status bleibt „Entwurf“. Textfeld, Datenschnitt und Logo brauchen keine Kennzahl.
+- Wenn der Status auf „Abgestimmt“ gesetzt werden soll und Berichtstitel, Fachbereich, Ziel oder bei einem Baustein mit Daten die Kennzahl fehlt, dann nennt ein Hinweis, was fehlt, und der Status bleibt „Entwurf“. Bausteine ohne Daten (Textfeld, Datenschnitte, Schaltfläche, Seitennavigation, Bild, Rechteck, Trennlinie, Logo) brauchen keine Kennzahl.
 - Wenn ein Baustein mit Daten keine Kennzahl hat, dann ist er auf der Seite sichtbar markiert (nicht im PNG-Export).
 - Wenn ein abgestimmtes Mockup geändert wird, dann springt der Status auf „Entwurf“ zurück.
 - Wenn eine Farbe gewählt wird, dann nur aus der Gewobag-Palette.
@@ -99,6 +101,7 @@ Bedienung am Desktop; Tastaturbedienung und ausreichende Kontraste.
 - Ein zweites unvollständiges Beispiel-Mockup: Fachbereich leer, zwei Bausteine ohne Kennzahl.
 - Ein Beispiel-Mockup mit Sonderzeichen (ä, ö, ü, ß, „“, –, €, m²) und abgekürzten Titeln, Status „Abgestimmt“.
 - Ein Beispiel-Mockup mit allen weiteren Visuals aus der Erweiterung des Bausteinkatalogs, Status „Entwurf“.
+- Ein Beispiel-Mockup „Startseite“ mit Seitennavigation, Schaltfläche, Datenschnitten, Rechteck, Trennlinie und Bild-Platzhalter, Status „Entwurf“.
 - Eine absichtlich fehlerhafte Datei zum Testen des Öffnens.
 
 Alle Beispiele liegen zusätzlich als einzelne Dateien im Ordner `beispiele/` und lassen sich mit „Öffnen“ laden.

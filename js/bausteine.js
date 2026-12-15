@@ -645,6 +645,123 @@ const ZEICHNER = {
     }
     return s;
   },
+
+  // ---- Bausteine ohne Daten: Bedienelemente, Formen, Bild ----
+
+  schaltflaeche(b) {
+    const { breite: w, hoehe: h } = b;
+    const fuell = b.farbe || FARBEN.wert;
+    const schrift = textAuf(fuell);
+    let s = rechteck(1, 1, w - 2, h - 2, fuell, ` rx="${r(Math.min(8, h / 4))}"`);
+    const pfeil = w >= 120;
+    const gr = begrenzen(h * 0.34, 11, 18);
+    s += t(pfeil ? w / 2 - 8 : w / 2, h / 2 + gr * 0.36, b.titel, { gr, farbe: schrift, fett: 600, anker: 'middle', maxw: w - (pfeil ? 52 : 16) });
+    if (pfeil) {
+      const x = w - 24;
+      s += `<path d="M${r(x - 5)} ${r(h / 2)} h10 m-4 -4 l4 4 l-4 4" fill="none" stroke="${schrift}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    return s;
+  },
+
+  navigation(b, bsp) {
+    const { breite: w, hoehe: h } = b;
+    let s = `<rect width="${w}" height="${h}" fill="none" pointer-events="all"/>`;
+    const n = bsp.seiten.length;
+    const abstand = 8;
+    const bw = (w - (n - 1) * abstand) / n;
+    const bh = Math.min(36, h - 4);
+    if (bw < 24) return s;
+    const y = (h - bh) / 2;
+    const aktiv = b.farbe || FARBEN.wert;
+    bsp.seiten.forEach((name, i) => {
+      const x = i * (bw + abstand);
+      s += i === 0
+        ? rechteck(x, y, bw, bh, aktiv, ` rx="${r(bh / 2)}"`)
+        : rechteck(x + 0.5, y + 0.5, bw - 1, bh - 1, FARBEN.karte, ` rx="${r(bh / 2)}" stroke="${FARBEN.rand}"`);
+      s += t(x + bw / 2, y + bh / 2 + 4.5, name, { gr: 12.5, farbe: i === 0 ? textAuf(aktiv) : FARBEN.titel, fett: i === 0 ? 600 : 0, anker: 'middle', maxw: bw - 16 });
+    });
+    return s;
+  },
+
+  kachelschnitt(b, bsp) {
+    const { breite: w, hoehe: h } = b;
+    let s = `<rect width="${w}" height="${h}" fill="none" pointer-events="all"/>`;
+    s += t(2, 13, b.titel.toUpperCase(), { gr: 10, farbe: FARBEN.grau, fett: 600, abstand: 0.9, maxw: w - 4 });
+    const bh = Math.min(32, h - 22);
+    if (bh < 16) return s;
+    const n = bsp.optionen.length;
+    const bw = (w - 2 - (n - 1) * 6) / n;
+    if (bw < 24) return s;
+    const aktiv = b.farbe || FARBEN.wert;
+    bsp.optionen.forEach((name, i) => {
+      const x = 1 + i * (bw + 6);
+      s += i === 0
+        ? rechteck(x, 20, bw, bh, aktiv, ' rx="6"')
+        : rechteck(x, 20, bw, bh, FARBEN.karte, ` rx="6" stroke="${FARBEN.rand}"`);
+      s += t(x + bw / 2, 20 + bh / 2 + 4.5, name, { gr: 12, farbe: i === 0 ? textAuf(aktiv) : FARBEN.text, fett: i === 0 ? 600 : 0, anker: 'middle', maxw: bw - 10 });
+    });
+    return s;
+  },
+
+  zeitraum(b, bsp) {
+    const { breite: w, hoehe: h } = b;
+    let s = `<rect width="${w}" height="${h}" fill="none" pointer-events="all"/>`;
+    s += t(2, 13, b.titel.toUpperCase(), { gr: 10, farbe: FARBEN.grau, fett: 600, abstand: 0.9, maxw: w - 4 });
+    const bh = Math.min(30, h - 22);
+    if (bh < 16) return s;
+    const fw = (w - 2 - 24) / 2;
+    [bsp.von, bsp.bis].forEach((datum, i) => {
+      const x = 1 + i * (fw + 24);
+      s += rechteck(x, 20, fw, bh, FARBEN.karte, ` rx="6" stroke="${FARBEN.rand}"`);
+      s += t(x + 10, 20 + bh / 2 + 4.5, datum, { gr: 12, farbe: FARBEN.text, maxw: fw - 20 });
+    });
+    s += t(w / 2, 20 + bh / 2 + 4.5, '–', { gr: 12, anker: 'middle' });
+    const ys = 20 + bh + 18;
+    if (ys + 8 <= h) {
+      const aktiv = b.farbe || FARBEN.wert;
+      const [a0, a1] = [10 + (w - 20) * 0.08, 10 + (w - 20) * 0.78];
+      s += rechteck(10, ys - 2, w - 20, 4, FARBEN.gitter, ' rx="2"');
+      s += rechteck(a0, ys - 2, a1 - a0, 4, aktiv, ' rx="2"');
+      for (const x of [a0, a1]) s += `<circle cx="${r(x)}" cy="${ys}" r="7" fill="${FARBEN.karte}" stroke="${aktiv}" stroke-width="2"/>`;
+    }
+    return s;
+  },
+
+  bild(b) {
+    const { breite: w, hoehe: h } = b;
+    let s = rechteck(0.5, 0.5, w - 1, h - 1, FARBEN.gitter, ` stroke="#AAA9A8" stroke-dasharray="6 4"`);
+    const g = Math.min(48, w * 0.3, (h - 28) * 0.6);
+    const cx = w / 2;
+    const cy = h / 2 - (h >= 80 ? 10 : 0);
+    if (g >= 16) {
+      // Symbol „Bild“: Rahmen, Sonne, Berge
+      s += `<g fill="none" stroke="#7F7E7D" stroke-width="2" stroke-linejoin="round">` +
+        `<rect x="${r(cx - g / 2)}" y="${r(cy - g * 0.38)}" width="${r(g)}" height="${r(g * 0.76)}" rx="3"/>` +
+        `<circle cx="${r(cx + g * 0.2)}" cy="${r(cy - g * 0.14)}" r="${r(g * 0.08)}"/>` +
+        `<path d="M${r(cx - g / 2)} ${r(cy + g * 0.3)} L${r(cx - g * 0.12)} ${r(cy - 0.02 * g)} L${r(cx + g * 0.12)} ${r(cy + g * 0.2)} L${r(cx + g * 0.26)} ${r(cy + g * 0.08)} L${r(cx + g / 2)} ${r(cy + g * 0.3)}"/></g>`;
+    }
+    if (h >= 80) s += t(cx, cy + g * 0.38 + 20, b.titel, { gr: 12, farbe: FARBEN.grau, anker: 'middle', maxw: w - 16 });
+    return s;
+  },
+
+  form(b) {
+    const { breite: w, hoehe: h } = b;
+    return b.farbe
+      ? rechteck(0.5, 0.5, w - 1, h - 1, b.farbe, ` fill-opacity="0.1" stroke="${b.farbe}" rx="4"`)
+      : rechteck(0.5, 0.5, w - 1, h - 1, FARBEN.karte, ` stroke="${FARBEN.rand}" rx="4"`);
+  },
+
+  trennlinie(b) {
+    const { breite: w, hoehe: h } = b;
+    const farbe = b.farbe || FARBEN.rand;
+    const quer = w >= h;
+    return (
+      `<rect width="${w}" height="${h}" fill="none" pointer-events="all"/>` +
+      (quer
+        ? `<line x1="0" x2="${w}" y1="${r(h / 2)}" y2="${r(h / 2)}" stroke="${farbe}" stroke-width="2"/>`
+        : `<line x1="${r(w / 2)}" x2="${r(w / 2)}" y1="0" y2="${h}" stroke="${farbe}" stroke-width="2"/>`)
+    );
+  },
 };
 
 /** Kürzt Texte mit data-maxw, die nicht passen, mit „…“. */
@@ -680,7 +797,9 @@ export function zeichneSeite(svg, mockup, daten, auswahl) {
     `<path d="M32 0H0V32" fill="none" stroke="${FARBEN.gitter}"/></pattern>`;
   let inhalt = '';
 
-  for (const b of mockup.bausteine) {
+  // Rechtecke (Formen) liegen immer hinten, damit sie keine anderen Bausteine verdecken.
+  const reihenfolge = [...mockup.bausteine.filter((b) => b.typ === 'form'), ...mockup.bausteine.filter((b) => b.typ !== 'form')];
+  for (const b of reihenfolge) {
     const k = katalog[b.typ];
     const f = farbfolge(b, ANTEILE.includes(b.typ) ? palette.anteilfarben : palette.datenfarben);
     const fehlt = brauchtKennzahl(b.typ) && !b.kennzahl.trim();
@@ -703,7 +822,7 @@ export function zeichneSeite(svg, mockup, daten, auswahl) {
         `</g>`;
       rechts -= 112;
     }
-    if (b.notiz.trim() && rechts > 24 && !['datenschnitt', 'text', 'logo'].includes(b.typ)) {
+    if (b.notiz.trim() && rechts > 24 && brauchtKennzahl(b.typ)) {
       inhalt +=
         `<g class="nur-bildschirm" pointer-events="none"><title>${esc(b.notiz)}</title>` +
         `<circle cx="${rechts - 9.5}" cy="17" r="9.5" fill="${FARBEN.karte}" stroke="${FARBEN.rand}"/>` +
@@ -720,8 +839,8 @@ export function zeichneSeite(svg, mockup, daten, auswahl) {
     inhalt += '</g>';
   }
 
-  // Hinweis, solange außer Logo und Textfeldern noch kein Baustein auf der Seite ist.
-  const leer = mockup.bausteine.some((b) => !['logo', 'text'].includes(b.typ))
+  // Hinweis, solange noch kein Baustein mit Daten auf der Seite ist.
+  const leer = mockup.bausteine.some((b) => brauchtKennzahl(b.typ))
     ? ''
     : `<g class="nur-bildschirm" pointer-events="none">` +
       t(SEITE.breite / 2, SEITE.hoehe / 2 - 8, 'Ziehe einen Baustein aus der Leiste auf die Seite', { gr: 28, farbe: FARBEN.grau, anker: 'middle', fett: 600 }) +

@@ -16,7 +16,9 @@ const svg = $('seite');
 const STANDARDGROESSE = {
   kpi: [280, 140], saeule: [480, 280], balken: [400, 256], linie: [480, 280], kombi: [480, 280],
   ring: [360, 240], tabelle: [400, 240], matrix: [400, 200], datenschnitt: [264, 56], text: [600, 48],
-  logo: [216, 64], karten: [560, 152], messgeraet: [304, 208], saeuleStapel: [480, 280], balken100: [480, 232], flaechen: [480, 280],
+  logo: [216, 64], schaltflaeche: [184, 40], navigation: [560, 40], kachelschnitt: [400, 56], zeitraum: [320, 88],
+  bild: [320, 200], form: [400, 240], trennlinie: [600, 40],
+  karten: [560, 152], messgeraet: [304, 208], saeuleStapel: [480, 280], balken100: [480, 232], flaechen: [480, 280],
   wasserfall: [480, 280], treemap: [400, 256], trichter: [400, 256], punkt: [400, 280],
 };
 
@@ -83,7 +85,7 @@ function einfuegen(typ, punkt) {
     id: neueId(zustand.mockup),
     typ,
     ...einpassen({ ...pos, breite, hoehe }),
-    titel: typ === 'text' ? k.beispiel.text : k.name,
+    titel: k.beispiel.text || k.name,
     kennzahl: '',
     dimension: '',
     filter: '',
@@ -96,13 +98,33 @@ function einfuegen(typ, punkt) {
   hinweis(`${k.name} eingefügt. Mit den Pfeiltasten verschieben, mit Umschalt + Pfeiltasten die Größe ändern.`);
 }
 
+// Gruppen der Bausteinleiste (Reihenfolge wie in daten.json).
+const GRUPPEN = [
+  ['Kennzahlen', ['kpi', 'karten', 'messgeraet']],
+  ['Diagramme', ['saeule', 'saeuleStapel', 'balken', 'balken100', 'linie', 'flaechen', 'kombi', 'wasserfall', 'ring', 'treemap', 'trichter', 'punkt']],
+  ['Tabellen', ['tabelle', 'matrix']],
+  ['Filter', ['datenschnitt', 'kachelschnitt', 'zeitraum']],
+  ['Text und Bedienung', ['text', 'schaltflaeche', 'navigation']],
+  ['Gestaltung', ['bild', 'form', 'trennlinie', 'logo']],
+];
+
 function katalogAufbauen() {
   const liste = $('katalog');
   let geist = null;
   let ziehen = null;
   let klickUnterdruecken = false;
 
+  let gruppe = '';
   for (const k of zustand.daten.bausteinkatalog) {
+    const neueGruppe = GRUPPEN.find(([, typen]) => typen.includes(k.typ))?.[0] || 'Weitere';
+    if (neueGruppe !== gruppe) {
+      gruppe = neueGruppe;
+      const kopf = document.createElement('li');
+      kopf.className = 'katalog-gruppe';
+      kopf.innerHTML = '<h3></h3>';
+      kopf.firstChild.textContent = gruppe;
+      liste.append(kopf);
+    }
     const knopf = document.createElement('button');
     knopf.type = 'button';
     knopf.className = 'baustein-knopf';

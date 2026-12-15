@@ -6,7 +6,7 @@ export const SEITE = { breite: 1280, hoehe: 720, raster: 8 };
 export const MIN = { breite: 48, hoehe: 40 };
 
 // Bausteintypen ohne Pflicht-Kennzahl (Entscheidung zu Rückfrage 1).
-const OHNE_KENNZAHL = ['text', 'datenschnitt', 'logo'];
+const OHNE_KENNZAHL = ['text', 'datenschnitt', 'kachelschnitt', 'zeitraum', 'schaltflaeche', 'navigation', 'bild', 'form', 'trennlinie', 'logo'];
 export const TITEL_PLATZHALTER = 'Berichtstitel';
 
 export const zustand = {
