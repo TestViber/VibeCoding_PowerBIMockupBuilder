@@ -4,7 +4,7 @@ import {
   zustand, abonnieren, melden, leeresMockup, mockupSetzen, aendern, auswaehlen, einpassen, neueId,
   katalogEintrag, fehlendeAngaben, heuteIso, datumAnzeige,
 } from './zustand.js';
-import { zeichneSeite } from './bausteine.js';
+import { zeichneSeite, logoSetzen } from './bausteine.js';
 import { seiteEinrichten, seitenPunkt, aufSeite, bausteinFokussieren } from './seite.js';
 import { eigenschaftenEinrichten, eigenschaftenZeichnen, positionAktualisieren, erstesFeldFokussieren, FARBAUSWAHL } from './eigenschaften.js';
 import { speichern, alsBild, dateiLesen, mockupPruefen, downloadsVorbereiten } from './speichern.js';
@@ -16,7 +16,7 @@ const svg = $('seite');
 const STANDARDGROESSE = {
   kpi: [280, 140], saeule: [480, 280], balken: [400, 256], linie: [480, 280], kombi: [480, 280],
   ring: [360, 240], tabelle: [400, 240], matrix: [400, 200], datenschnitt: [264, 56], text: [600, 48],
-  karten: [560, 152], messgeraet: [304, 208], saeuleStapel: [480, 280], balken100: [480, 232], flaechen: [480, 280],
+  logo: [216, 64], karten: [560, 152], messgeraet: [304, 208], saeuleStapel: [480, 280], balken100: [480, 232], flaechen: [480, 280],
   wasserfall: [480, 280], treemap: [400, 256], trichter: [400, 256], punkt: [400, 280],
 };
 
@@ -260,6 +260,7 @@ async function start() {
   downloadsVorbereiten();
   // Schrift laden, bevor Texte vermessen und gekürzt werden.
   await Promise.all([400, 600, 700].map((g) => document.fonts.load(`${g} 12px "DM Sans"`))).catch(() => {});
+  await logoLaden();
   rueckfrageEinrichten();
   eigenschaftenEinrichten($('formular'), $('eig-titel-ueberschrift'));
   seiteEinrichten(svg, { beiEnter: erstesFeldFokussieren });
@@ -267,6 +268,24 @@ async function start() {
   werkzeugleisteEinrichten();
   mockupSetzen(leeresMockup());
   document.body.dataset.bereit = 'ja';
+}
+
+/** Lädt das Gewobag-Logo als data:-URL (für Bildschirm und PNG-Export). */
+async function logoLaden() {
+  try {
+    const antwort = await fetch('bilder/gewobag-logo.png');
+    if (!antwort.ok) return;
+    const blob = await antwort.blob();
+    const url = await new Promise((ok, fehler) => {
+      const leser = new FileReader();
+      leser.onload = () => ok(String(leser.result));
+      leser.onerror = () => fehler(leser.error);
+      leser.readAsDataURL(blob);
+    });
+    logoSetzen(url);
+  } catch {
+    // Ohne Datei zeigt der Baustein den Schriftzug „Gewobag“.
+  }
 }
 
 start();

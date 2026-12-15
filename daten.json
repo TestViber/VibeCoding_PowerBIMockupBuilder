@@ -370,6 +370,11 @@
       "beispiel": {
         "text": "Überschrift"
       }
+    },
+    {
+      "typ": "logo",
+      "name": "Gewobag-Logo",
+      "beispiel": {}
     }
   ],
   "beispielMockups": {

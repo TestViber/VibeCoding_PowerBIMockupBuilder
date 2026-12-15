@@ -1,7 +1,7 @@
 // Rechter Bereich: ohne Auswahl der Steckbrief, sonst die Angaben des Bausteins.
 
 import {
-  zustand, aendern, auswaehlen, findeBaustein, brauchtKennzahl, bausteinLoeschen,
+  zustand, aendern, auswaehlen, findeBaustein, brauchtKennzahl, bausteinLoeschen, TITEL_PLATZHALTER,
 } from './zustand.js';
 
 // Farbauswahl: nur Farben der Gewobag UI Farbpalette V11, benannt nach Skala und Stufe.
@@ -66,12 +66,24 @@ function feld({ id, label, wert, max, mehrzeilig = false, hilfe = '', beiEingabe
   return eingabe;
 }
 
+/**
+ * Setzt den Berichtstitel. Textfelder, die bisher den Berichtstitel (oder den Platzhalter) zeigen,
+ * übernehmen den neuen Titel. Von Hand geänderte Textfelder bleiben, wie sie sind.
+ */
+function berichtstitelSetzen(m, v) {
+  const alt = m.steckbrief.berichtstitel.trim() || TITEL_PLATZHALTER;
+  m.steckbrief.berichtstitel = v;
+  for (const b of m.bausteine) {
+    if (b.typ === 'text' && b.titel === alt) b.titel = v.trim() || TITEL_PLATZHALTER;
+  }
+}
+
 function steckbriefFormular() {
   ueberschrift.textContent = 'Steckbrief';
   const s = zustand.mockup.steckbrief;
   formular.append(element('p', { className: 'hilfe', textContent: 'Kein Baustein ausgewählt. Hier stehen die Angaben zum ganzen Bericht.' }));
   const pflicht = 'Pflicht für „Abgestimmt“';
-  feld({ id: 'sb-titel', label: 'Berichtstitel', wert: s.berichtstitel, max: 80, hilfe: pflicht, beiEingabe: (v) => aendern((m) => (m.steckbrief.berichtstitel = v)) });
+  feld({ id: 'sb-titel', label: 'Berichtstitel', wert: s.berichtstitel, max: 80, hilfe: pflicht, beiEingabe: (v) => aendern((m) => berichtstitelSetzen(m, v)) });
   feld({ id: 'sb-fachbereich', label: 'Fachbereich', wert: s.fachbereich, max: 60, hilfe: pflicht, beiEingabe: (v) => aendern((m) => (m.steckbrief.fachbereich = v)) });
   feld({ id: 'sb-ziel', label: 'Ziel des Berichts', wert: s.ziel, max: 300, mehrzeilig: true, zeilen: 4, hilfe: pflicht, beiEingabe: (v) => aendern((m) => (m.steckbrief.ziel = v)) });
   feld({ id: 'sb-zielgruppe', label: 'Zielgruppe', wert: s.zielgruppe, max: 100, hilfe: 'Optional', beiEingabe: (v) => aendern((m) => (m.steckbrief.zielgruppe = v)) });

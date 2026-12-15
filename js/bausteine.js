@@ -209,7 +209,23 @@ function kacheln(werte, x, y, w, h) {
   return ergebnis;
 }
 
+// Gewobag-Logo als data:-URL, damit es auch im PNG-Export steckt (wird beim Start geladen).
+let logoDataUrl = '';
+export function logoSetzen(url) {
+  logoDataUrl = url;
+}
+
 const ZEICHNER = {
+  logo(b) {
+    let s = `<rect width="${b.breite}" height="${b.hoehe}" fill="none" pointer-events="all"/>`;
+    if (logoDataUrl) {
+      s += `<image href="${logoDataUrl}" x="0" y="0" width="${b.breite}" height="${b.hoehe}" preserveAspectRatio="xMinYMid meet"/>`;
+    } else {
+      s += t(2, b.hoehe / 2 + 7, 'Gewobag', { gr: 20, farbe: FARBEN.titel, fett: 700, maxw: b.breite - 4 });
+    }
+    return s;
+  },
+
   kpi(b, bsp, f) {
     const { breite: w, hoehe: h } = b;
     let s = rechteck(0, 0, w, h, FARBEN.kpiFlaeche, ` stroke="${FARBEN.kpiRand}"`);
@@ -687,7 +703,7 @@ export function zeichneSeite(svg, mockup, daten, auswahl) {
         `</g>`;
       rechts -= 112;
     }
-    if (b.notiz.trim() && rechts > 24 && !['datenschnitt', 'text'].includes(b.typ)) {
+    if (b.notiz.trim() && rechts > 24 && !['datenschnitt', 'text', 'logo'].includes(b.typ)) {
       inhalt +=
         `<g class="nur-bildschirm" pointer-events="none"><title>${esc(b.notiz)}</title>` +
         `<circle cx="${rechts - 9.5}" cy="17" r="9.5" fill="${FARBEN.karte}" stroke="${FARBEN.rand}"/>` +
@@ -704,7 +720,8 @@ export function zeichneSeite(svg, mockup, daten, auswahl) {
     inhalt += '</g>';
   }
 
-  const leer = mockup.bausteine.length
+  // Hinweis, solange außer Logo und Textfeldern noch kein Baustein auf der Seite ist.
+  const leer = mockup.bausteine.some((b) => !['logo', 'text'].includes(b.typ))
     ? ''
     : `<g class="nur-bildschirm" pointer-events="none">` +
       t(SEITE.breite / 2, SEITE.hoehe / 2 - 8, 'Ziehe einen Baustein aus der Leiste auf die Seite', { gr: 28, farbe: FARBEN.grau, anker: 'middle', fett: 600 }) +

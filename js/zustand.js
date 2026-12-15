@@ -6,7 +6,8 @@ export const SEITE = { breite: 1280, hoehe: 720, raster: 8 };
 export const MIN = { breite: 48, hoehe: 40 };
 
 // Bausteintypen ohne Pflicht-Kennzahl (Entscheidung zu Rückfrage 1).
-const OHNE_KENNZAHL = ['text', 'datenschnitt'];
+const OHNE_KENNZAHL = ['text', 'datenschnitt', 'logo'];
+export const TITEL_PLATZHALTER = 'Berichtstitel';
 
 export const zustand = {
   daten: null, // Inhalt von daten.json
@@ -35,7 +36,11 @@ export function leeresMockup() {
       abgestimmtAm: null,
     },
     seite: { format: '16:9', raster: SEITE.raster },
-    bausteine: [],
+    // Standard jeder Berichtsseite: Gewobag-Logo oben links, daneben der Berichtstitel.
+    bausteine: [
+      { id: 'b1', typ: 'logo', x: 16, y: 16, breite: 216, hoehe: 64, titel: 'Gewobag-Logo', kennzahl: '', dimension: '', filter: '', notiz: '', farbe: null },
+      { id: 'b2', typ: 'text', x: 248, y: 24, breite: 640, hoehe: 48, titel: TITEL_PLATZHALTER, kennzahl: '', dimension: '', filter: '', notiz: '', farbe: null },
+    ],
   };
 }
 

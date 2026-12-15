@@ -48,10 +48,14 @@ Bausteinkatalog Version 1 (jeweils mit erfundenen Beispieldaten): KPI-Karte, Sä
 
 Erweiterung des Bausteinkatalogs (Stand 15.12.2026, ebenfalls mit erfundenen Beispieldaten): Mehrzeilige Karte, Messgerät (Zielwert), Gestapeltes Säulendiagramm, 100 % gestapelte Balken, Flächendiagramm, Wasserfalldiagramm, Treemap, Trichterdiagramm, Punktdiagramm. Alle brauchen für „Abgestimmt“ eine Kennzahl.
 
+Zusätzlich: Baustein „Gewobag-Logo“ (Bild `bilder/gewobag-logo.png`, braucht keine Kennzahl).
+
 ## Regeln
+- Wenn ein neues Mockup angelegt wird, dann stehen oben links das Gewobag-Logo und daneben ein Textfeld mit dem Berichtstitel bereits auf der Seite. Beide lassen sich verschieben, in der Größe ändern und löschen; das Logo steht auch in der Bausteinleiste.
+- Wenn der Berichtstitel im Steckbrief geändert wird, dann übernimmt das Textfeld ihn, solange es nicht von Hand anders beschriftet wurde. Ohne Berichtstitel zeigt es „Berichtstitel“.
 - Wenn ein Baustein auf die Seite gezogen wird, dann erscheint er mit Beispieldaten und Beispielbeschriftungen im Gewobag-Design.
 - Wenn ein Baustein verschoben oder in der Größe geändert wird, dann rastet er am Raster ein und bleibt vollständig innerhalb der Seite.
-- Wenn der Status auf „Abgestimmt“ gesetzt werden soll und Berichtstitel, Fachbereich, Ziel oder bei einem Baustein mit Daten die Kennzahl fehlt, dann nennt ein Hinweis, was fehlt, und der Status bleibt „Entwurf“. Textfeld und Datenschnitt brauchen keine Kennzahl.
+- Wenn der Status auf „Abgestimmt“ gesetzt werden soll und Berichtstitel, Fachbereich, Ziel oder bei einem Baustein mit Daten die Kennzahl fehlt, dann nennt ein Hinweis, was fehlt, und der Status bleibt „Entwurf“. Textfeld, Datenschnitt und Logo brauchen keine Kennzahl.
 - Wenn ein Baustein mit Daten keine Kennzahl hat, dann ist er auf der Seite sichtbar markiert (nicht im PNG-Export).
 - Wenn ein abgestimmtes Mockup geändert wird, dann springt der Status auf „Entwurf“ zurück.
 - Wenn eine Farbe gewählt wird, dann nur aus der Gewobag-Palette.

@@ -31,6 +31,7 @@ Die Seite ist öffentlich (GitHub Pages, Branch `claude/upbeat-edison-0siake`) u
 | `PROMPT.md` | Prompt „Erst fragen, dann bauen“ |
 | `AGENTS.md`, `CLAUDE.md` | Hinweise für KI-Agenten |
 | `daten.json` | Erfundene Testdaten und Farbpalette (Gewobag UI Farbpalette V11) |
+| `bilder/` | Gewobag-Logo für den Seitenkopf |
 | `fonts/` | Schrift DM Sans, lokal, mit Lizenz (SIL Open Font License) |
 
 ## Verantwortlich

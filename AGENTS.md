@@ -25,6 +25,7 @@ Status: Prototyp (Schulung), nur erfundene Testdaten. Fachliche Vorgaben: `BESCH
   - `daten.json` – Bausteinkatalog mit Beispieldaten, Farbpalette, Beispiel-Mockups
   - `beispiele/` – Beispiel-Mockups und fehlerhafte Dateien zum Öffnen
   - `fonts/` – DM Sans (woff2) mit Lizenz
+  - `bilder/gewobag-logo.png` – Gewobag-Logo (Standard oben links auf jeder neuen Seite, wird als data:-URL eingebettet)
   - `js/rueckfrage.js` – eigene Ja/Nein-Rückfrage (statt `confirm`, das in eingebetteten Ansichten blockiert ist)
 - Visuals als SVG. PNG-Export ohne Bibliothek: SVG klonen, Elemente mit `class="nur-bildschirm"` entfernen, serialisieren → `<canvas>` → `toBlob('image/png')`.
 - Drag & Drop mit Pointer-Events, Einrasten am Raster (8), Bausteine bleiben innerhalb der Seite.
