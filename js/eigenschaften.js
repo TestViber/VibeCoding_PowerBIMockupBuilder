@@ -4,15 +4,16 @@ import {
   zustand, aendern, auswaehlen, findeBaustein, brauchtKennzahl, bausteinLoeschen,
 } from './zustand.js';
 
-// Farbauswahl: nur Farben der Gewobag-Palette (siehe BESCHREIBUNG.md, Ansichten).
+// Farbauswahl: nur Farben der Gewobag UI Farbpalette V11, benannt nach Skala und Stufe.
 export const FARBAUSWAHL = [
-  ['#006678', 'Petrol'],
-  ['#0391A9', 'Blau'],
-  ['#3ABDD8', 'Türkis'],
-  ['#81D0E4', 'Hellblau'],
-  ['#884B79', 'Aubergine'],
-  ['#3B3B38', 'Anthrazit'],
-  ['#AAA9A8', 'Grau'],
+  ['#006678', 'Blau 700'],
+  ['#0391A9', 'Blau 600'],
+  ['#3ABDD8', 'Blau 500'],
+  ['#81D0E4', 'Blau 350'],
+  ['#884B79', 'Violett 500'],
+  ['#6E2860', 'Violett 600'],
+  ['#3B3B38', 'Anthrazit 700'],
+  ['#AAA9A8', 'Anthrazit 350'],
 ];
 
 let formular;
@@ -133,7 +134,7 @@ function bausteinFormular(b) {
     return element('label', { className: 'farbe-option' }, radio, feldchen, element('span', { textContent: name }));
   };
   farben.append(option('', 'Automatisch'), ...FARBAUSWAHL.map(([wert, name]) => option(wert, name)));
-  formular.append(element('fieldset', {}, element('legend', { textContent: 'Farbe (Gewobag-Palette)' }), farben));
+  formular.append(element('fieldset', {}, element('legend', { textContent: 'Farbe (Gewobag UI Farbpalette)' }), farben));
 
   formular.append(element('p', { className: 'feld-hilfe', id: 'eig-position' }));
   positionAktualisieren();

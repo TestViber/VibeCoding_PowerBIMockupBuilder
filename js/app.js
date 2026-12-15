@@ -176,7 +176,8 @@ function werkzeugleisteEinrichten() {
       fehlerZeigen('Die Datei konnte nicht gelesen werden. Das aktuelle Mockup bleibt erhalten.');
       return;
     }
-    const palette = FARBAUSWAHL.map(([f]) => f).concat(zustand.daten.farbpalette.datenfarben);
+    const { datenfarben, anteilfarben } = zustand.daten.farbpalette;
+    const palette = FARBAUSWAHL.map(([f]) => f).concat(datenfarben, anteilfarben);
     const ergebnis = mockupPruefen(text, zustand.daten, palette);
     if (ergebnis.fehler) {
       fehlerZeigen(`„${datei.name}“ konnte nicht geöffnet werden. Das aktuelle Mockup bleibt erhalten.`, [ergebnis.fehler]);
@@ -255,6 +256,8 @@ async function start() {
     return;
   }
   downloadsVorbereiten();
+  // Schrift laden, bevor Texte vermessen und gekürzt werden.
+  await Promise.all([400, 600, 700].map((g) => document.fonts.load(`${g} 12px "DM Sans"`))).catch(() => {});
   rueckfrageEinrichten();
   eigenschaftenEinrichten($('formular'), $('eig-titel-ueberschrift'));
   seiteEinrichten(svg, { beiEnter: erstesFeldFokussieren });

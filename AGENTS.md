@@ -24,6 +24,8 @@ Status: Prototyp (Schulung), nur erfundene Testdaten. Fachliche Vorgaben: `BESCH
   - `js/speichern.js` – Speichern/Öffnen (.json mit Prüfung) und PNG-Export
   - `daten.json` – Bausteinkatalog mit Beispieldaten, Farbpalette, Beispiel-Mockups
   - `beispiele/` – Beispiel-Mockups und fehlerhafte Dateien zum Öffnen
+  - `fonts/` – DM Sans (woff2) mit Lizenz
+  - `js/rueckfrage.js` – eigene Ja/Nein-Rückfrage (statt `confirm`, das in eingebetteten Ansichten blockiert ist)
 - Visuals als SVG. PNG-Export ohne Bibliothek: SVG klonen, Elemente mit `class="nur-bildschirm"` entfernen, serialisieren → `<canvas>` → `toBlob('image/png')`.
 - Drag & Drop mit Pointer-Events, Einrasten am Raster (8), Bausteine bleiben innerhalb der Seite.
 - Speichern/Öffnen: Download bzw. Datei-Auswahl im JSON-Format wie `daten.json` → `beispielMockups`.
@@ -31,7 +33,8 @@ Status: Prototyp (Schulung), nur erfundene Testdaten. Fachliche Vorgaben: `BESCH
 
 ## Konventionen
 - Oberfläche auf Deutsch, verständlich für Nicht-IT-Nutzer*innen.
-- Nur Farben aus der Gewobag-Palette. Schrift: Systemschrift, nie Google Fonts.
+- Nur Farben aus der Gewobag UI Farbpalette V11. Gestaltung der Bausteine nach der Vorlage „Gewobag App Report – Management“.
+- Schrift DM Sans lokal aus `fonts/` (OFL, Paket @fontsource-variable/dm-sans 5.3.0), nie Google Fonts. Für den PNG-Export wird sie als data:-URL ins SVG eingebettet.
 - Tastaturbedienbar, sichtbarer Fokus, ausreichende Kontraste, `lang="de"`.
 - Daten im Browser nur im Arbeitsspeicher; kein localStorage.
 - Datumswerte intern nach ISO 8601, Anzeige TT.MM.JJJJ.

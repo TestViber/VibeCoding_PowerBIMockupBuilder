@@ -1,4 +1,13 @@
-/* Farben ausschließlich aus der Gewobag-Palette (daten.json → farbpalette). */
+/* Schrift DM Sans, lokal eingebunden (SIL Open Font License, siehe fonts/OFL-DM-Sans.txt). Keine Google Fonts. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Farben ausschließlich aus der Gewobag UI Farbpalette V11 (daten.json → farbpalette). */
 :root {
   --petrol: #006678;
   --petrol-800: #003E49;
@@ -16,7 +25,9 @@
   --akzent-600: #6E2860;
   --fehler: #E03355;
   --warnung: #ECC900;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --weiss: #FFFFFF;
+  --fokus: #884B79;
+  font-family: "DM Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +43,7 @@ body {
 
 button, input, select, textarea { font: inherit; }
 button { min-height: 40px; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--n800); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
 
 /* Werkzeugleiste */
 .werkzeugleiste {

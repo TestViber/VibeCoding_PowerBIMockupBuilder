@@ -1,8 +1,10 @@
 {
   "_hinweis": "Nur erfundene Testdaten. Keine echten Daten eintragen.",
   "farbpalette": {
+    "_quelle": "Gewobag UI Farbpalette, Variante B, V11",
     "primaer": {
       "50": "#E8F6FA",
+      "100": "#D8F0F7",
       "200": "#B7E3EF",
       "350": "#81D0E4",
       "500": "#3ABDD8",
@@ -21,22 +23,56 @@
       "800": "#1A1A19"
     },
     "akzent": {
+      "50": "#F7EFF4",
+      "100": "#EBDCE5",
+      "200": "#D3B6C9",
       "350": "#AE80A0",
       "500": "#884B79",
-      "600": "#6E2860"
+      "600": "#6E2860",
+      "700": "#4B1040",
+      "800": "#290022"
     },
-    "datenfarben": ["#006678", "#3ABDD8", "#884B79", "#AAA9A8", "#81D0E4"],
-    "hinweis": {
-      "warnung": "#ECC900",
-      "fehler": "#E03355",
-      "erfolg": "#2EAD5E"
-    }
+    "warnung": {
+      "50": "#FDF8D8",
+      "100": "#FBF3C8",
+      "200": "#F6E9A7",
+      "350": "#F1DA6F",
+      "500": "#ECC900",
+      "650": "#AC8200",
+      "800": "#694400"
+    },
+    "erfolg": {
+      "50": "#E0F4EA",
+      "100": "#CDEDDC",
+      "200": "#A8DEBF",
+      "350": "#6FC691",
+      "500": "#2EAD5E",
+      "650": "#007739",
+      "800": "#00431D"
+    },
+    "fehler": {
+      "50": "#FAE4E8",
+      "100": "#FAD2D9",
+      "200": "#F7AFBA",
+      "350": "#EE7889",
+      "500": "#E03355",
+      "650": "#A90135",
+      "800": "#6B001E"
+    },
+    "flaeche": "#FFFFFF",
+    "datenfarben": ["#006678", "#3ABDD8", "#AAA9A8", "#81D0E4", "#D2D1D0"],
+    "anteilfarben": ["#006678", "#3ABDD8", "#B7E3EF", "#D2D1D0"]
   },
   "bausteinkatalog": [
     {
       "typ": "kpi",
       "name": "KPI-Karte",
-      "beispiel": { "titel": "Leerstandsquote", "wert": "2,4 %", "vergleich": "−0,3 Pp. ggü. Vorjahr" }
+      "beispiel": {
+        "titel": "Leerstandsquote",
+        "wert": "2,4 %",
+        "vergleich": "↓ 0,3 Pp. ggü. Vorjahr",
+        "trend": "positiv"
+      }
     },
     {
       "typ": "saeule",
@@ -44,7 +80,12 @@
       "beispiel": {
         "titel": "Wohnungen je Bezirk",
         "kategorien": ["Bezirk A", "Bezirk B", "Bezirk C", "Bezirk D", "Bezirk E"],
-        "reihen": [{ "name": "Wohnungen", "werte": [8200, 6400, 5100, 3900, 2700] }]
+        "reihen": [
+          {
+            "name": "Wohnungen",
+            "werte": [8200, 6400, 5100, 3900, 2700]
+          }
+        ]
       }
     },
     {
@@ -53,7 +94,12 @@
       "beispiel": {
         "titel": "Anfragen nach Thema",
         "kategorien": ["Schaden", "Betriebskosten", "Vertrag", "Sonstiges"],
-        "reihen": [{ "name": "Anfragen", "werte": [420, 310, 180, 90] }]
+        "reihen": [
+          {
+            "name": "Anfragen",
+            "werte": [420, 310, 180, 90]
+          }
+        ]
       }
     },
     {
@@ -63,8 +109,14 @@
         "titel": "Anfragen je Monat",
         "kategorien": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
         "reihen": [
-          { "name": "2026", "werte": [310, 290, 330, 350, 300, 280, 260, 270, 320, 340, 360, 330] },
-          { "name": "2025", "werte": [330, 320, 340, 330, 310, 300, 290, 300, 330, 350, 340, 320] }
+          {
+            "name": "2026",
+            "werte": [310, 290, 330, 350, 300, 280, 260, 270, 320, 340, 360, 330]
+          },
+          {
+            "name": "2025",
+            "werte": [330, 320, 340, 330, 310, 300, 290, 300, 330, 350, 340, 320]
+          }
         ]
       }
     },
@@ -74,8 +126,14 @@
       "beispiel": {
         "titel": "Neuvermietungen und Quote",
         "kategorien": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun"],
-        "saeulen": { "name": "Neuvermietungen", "werte": [120, 135, 128, 140, 150, 145] },
-        "linie": { "name": "Quote in %", "werte": [1.8, 1.9, 1.7, 2.0, 2.1, 2.0] }
+        "saeulen": {
+          "name": "Neuvermietungen",
+          "werte": [120, 135, 128, 140, 150, 145]
+        },
+        "linie": {
+          "name": "Quote in %",
+          "werte": [1.8, 1.9, 1.7, 2.0, 2.1, 2.0]
+        }
       }
     },
     {
@@ -119,12 +177,17 @@
     {
       "typ": "datenschnitt",
       "name": "Datenschnitt (Dropdown)",
-      "beispiel": { "titel": "Bezirk", "optionen": ["Alle", "Bezirk A", "Bezirk B", "Bezirk C"] }
+      "beispiel": {
+        "titel": "Bezirk",
+        "optionen": ["Alle", "Bezirk A", "Bezirk B", "Bezirk C"]
+      }
     },
     {
       "typ": "text",
       "name": "Textfeld",
-      "beispiel": { "text": "Überschrift" }
+      "beispiel": {
+        "text": "Überschrift"
+      }
     }
   ],
   "beispielMockups": {
@@ -138,14 +201,95 @@
         "status": "Abgestimmt",
         "abgestimmtAm": "2026-12-15"
       },
-      "seite": { "format": "16:9", "raster": 8 },
+      "seite": {
+        "format": "16:9",
+        "raster": 8
+      },
       "bausteine": [
-        { "id": "b1", "typ": "text", "x": 16, "y": 16, "breite": 600, "hoehe": 48, "titel": "Vermietungscockpit", "kennzahl": "", "dimension": "", "filter": "", "notiz": "", "farbe": null },
-        { "id": "b2", "typ": "kpi", "x": 16, "y": 80, "breite": 280, "hoehe": 140, "titel": "Leerstandsquote", "kennzahl": "Leerstandsquote in %", "dimension": "Monat", "filter": "", "notiz": "", "farbe": null },
-        { "id": "b3", "typ": "kpi", "x": 312, "y": 80, "breite": 280, "hoehe": 140, "titel": "Neuvermietungen", "kennzahl": "Anzahl Neuvermietungen", "dimension": "Monat", "filter": "", "notiz": "", "farbe": null },
-        { "id": "b4", "typ": "datenschnitt", "x": 1000, "y": 16, "breite": 264, "hoehe": 56, "titel": "Bezirk", "kennzahl": "Bezirk (Auswahl)", "dimension": "", "filter": "", "notiz": "", "farbe": null },
-        { "id": "b5", "typ": "linie", "x": 16, "y": 240, "breite": 620, "hoehe": 300, "titel": "Anfragen je Monat", "kennzahl": "Anzahl Anfragen", "dimension": "Monat", "filter": "Jahr 2025 und 2026", "notiz": "", "farbe": null },
-        { "id": "b6", "typ": "saeule", "x": 652, "y": 240, "breite": 612, "hoehe": 300, "titel": "Wohnungen je Bezirk", "kennzahl": "Anzahl Wohnungen", "dimension": "Bezirk", "filter": "", "notiz": "Sortierung absteigend", "farbe": null }
+        {
+          "id": "b1",
+          "typ": "text",
+          "x": 16,
+          "y": 16,
+          "breite": 600,
+          "hoehe": 48,
+          "titel": "Vermietungscockpit",
+          "kennzahl": "",
+          "dimension": "",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b2",
+          "typ": "kpi",
+          "x": 16,
+          "y": 80,
+          "breite": 280,
+          "hoehe": 140,
+          "titel": "Leerstandsquote",
+          "kennzahl": "Leerstandsquote in %",
+          "dimension": "Monat",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b3",
+          "typ": "kpi",
+          "x": 312,
+          "y": 80,
+          "breite": 280,
+          "hoehe": 140,
+          "titel": "Neuvermietungen",
+          "kennzahl": "Anzahl Neuvermietungen",
+          "dimension": "Monat",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b4",
+          "typ": "datenschnitt",
+          "x": 1000,
+          "y": 16,
+          "breite": 264,
+          "hoehe": 56,
+          "titel": "Bezirk",
+          "kennzahl": "Bezirk (Auswahl)",
+          "dimension": "",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b5",
+          "typ": "linie",
+          "x": 16,
+          "y": 240,
+          "breite": 620,
+          "hoehe": 300,
+          "titel": "Anfragen je Monat",
+          "kennzahl": "Anzahl Anfragen",
+          "dimension": "Monat",
+          "filter": "Jahr 2025 und 2026",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b6",
+          "typ": "saeule",
+          "x": 652,
+          "y": 240,
+          "breite": 612,
+          "hoehe": 300,
+          "titel": "Wohnungen je Bezirk",
+          "kennzahl": "Anzahl Wohnungen",
+          "dimension": "Bezirk",
+          "filter": "",
+          "notiz": "Sortierung absteigend",
+          "farbe": null
+        }
       ]
     },
     "unvollstaendig": {
@@ -158,10 +302,39 @@
         "status": "Entwurf",
         "abgestimmtAm": null
       },
-      "seite": { "format": "16:9", "raster": 8 },
+      "seite": {
+        "format": "16:9",
+        "raster": 8
+      },
       "bausteine": [
-        { "id": "b1", "typ": "saeule", "x": 16, "y": 16, "breite": 600, "hoehe": 300, "titel": "Instandhaltung je Objekt", "kennzahl": "", "dimension": "", "filter": "", "notiz": "", "farbe": null },
-        { "id": "b2", "typ": "tabelle", "x": 640, "y": 16, "breite": 620, "hoehe": 300, "titel": "Offene Aufträge", "kennzahl": "Anzahl offene Aufträge", "dimension": "Objekt", "filter": "", "notiz": "", "farbe": null }
+        {
+          "id": "b1",
+          "typ": "saeule",
+          "x": 16,
+          "y": 16,
+          "breite": 600,
+          "hoehe": 300,
+          "titel": "Instandhaltung je Objekt",
+          "kennzahl": "",
+          "dimension": "",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b2",
+          "typ": "tabelle",
+          "x": 640,
+          "y": 16,
+          "breite": 620,
+          "hoehe": 300,
+          "titel": "Offene Aufträge",
+          "kennzahl": "Anzahl offene Aufträge",
+          "dimension": "Objekt",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        }
       ]
     },
     "alleTypen": {
@@ -174,15 +347,109 @@
         "status": "Entwurf",
         "abgestimmtAm": null
       },
-      "seite": { "format": "16:9", "raster": 8 },
+      "seite": {
+        "format": "16:9",
+        "raster": 8
+      },
       "bausteine": [
-        { "id": "b1", "typ": "text", "x": 16, "y": 16, "breite": 520, "hoehe": 48, "titel": "Anfragen-Monitor", "kennzahl": "", "dimension": "", "filter": "", "notiz": "", "farbe": null },
-        { "id": "b2", "typ": "datenschnitt", "x": 1016, "y": 16, "breite": 248, "hoehe": 56, "titel": "Bezirk", "kennzahl": "", "dimension": "Bezirk", "filter": "", "notiz": "Mehrfachauswahl gewünscht", "farbe": null },
-        { "id": "b3", "typ": "kombi", "x": 16, "y": 80, "breite": 616, "hoehe": 264, "titel": "Neuvermietungen und Quote", "kennzahl": "Anzahl Neuvermietungen; Quote in %", "dimension": "Monat", "filter": "Erstes Halbjahr", "notiz": "", "farbe": null },
-        { "id": "b4", "typ": "ring", "x": 648, "y": 80, "breite": 304, "hoehe": 264, "titel": "Kanal der Anfragen", "kennzahl": "Anteil Anfragen in %", "dimension": "Kanal", "filter": "", "notiz": "", "farbe": null },
-        { "id": "b5", "typ": "balken", "x": 968, "y": 80, "breite": 296, "hoehe": 264, "titel": "Anfragen nach Thema", "kennzahl": "Anzahl Anfragen", "dimension": "Thema", "filter": "", "notiz": "", "farbe": "#884B79" },
-        { "id": "b6", "typ": "matrix", "x": 16, "y": 360, "breite": 616, "hoehe": 200, "titel": "Anfragen nach Bezirk und Quartal", "kennzahl": "Anzahl Anfragen", "dimension": "Bezirk × Quartal", "filter": "", "notiz": "", "farbe": null },
-        { "id": "b7", "typ": "tabelle", "x": 648, "y": 360, "breite": 616, "hoehe": 200, "titel": "Objekte im Überblick", "kennzahl": "Einheiten; Leerstand", "dimension": "Objekt", "filter": "", "notiz": "", "farbe": null }
+        {
+          "id": "b1",
+          "typ": "text",
+          "x": 16,
+          "y": 16,
+          "breite": 520,
+          "hoehe": 48,
+          "titel": "Anfragen-Monitor",
+          "kennzahl": "",
+          "dimension": "",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b2",
+          "typ": "datenschnitt",
+          "x": 1016,
+          "y": 16,
+          "breite": 248,
+          "hoehe": 56,
+          "titel": "Bezirk",
+          "kennzahl": "",
+          "dimension": "Bezirk",
+          "filter": "",
+          "notiz": "Mehrfachauswahl gewünscht",
+          "farbe": null
+        },
+        {
+          "id": "b3",
+          "typ": "kombi",
+          "x": 16,
+          "y": 80,
+          "breite": 616,
+          "hoehe": 264,
+          "titel": "Neuvermietungen und Quote",
+          "kennzahl": "Anzahl Neuvermietungen; Quote in %",
+          "dimension": "Monat",
+          "filter": "Erstes Halbjahr",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b4",
+          "typ": "ring",
+          "x": 648,
+          "y": 80,
+          "breite": 304,
+          "hoehe": 264,
+          "titel": "Kanal der Anfragen",
+          "kennzahl": "Anteil Anfragen in %",
+          "dimension": "Kanal",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b5",
+          "typ": "balken",
+          "x": 968,
+          "y": 80,
+          "breite": 296,
+          "hoehe": 264,
+          "titel": "Anfragen nach Thema",
+          "kennzahl": "Anzahl Anfragen",
+          "dimension": "Thema",
+          "filter": "",
+          "notiz": "",
+          "farbe": "#884B79"
+        },
+        {
+          "id": "b6",
+          "typ": "matrix",
+          "x": 16,
+          "y": 360,
+          "breite": 616,
+          "hoehe": 200,
+          "titel": "Anfragen nach Bezirk und Quartal",
+          "kennzahl": "Anzahl Anfragen",
+          "dimension": "Bezirk × Quartal",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        },
+        {
+          "id": "b7",
+          "typ": "tabelle",
+          "x": 648,
+          "y": 360,
+          "breite": 616,
+          "hoehe": 200,
+          "titel": "Objekte im Überblick",
+          "kennzahl": "Einheiten; Leerstand",
+          "dimension": "Objekt",
+          "filter": "",
+          "notiz": "",
+          "farbe": null
+        }
       ]
     },
     "ohneFachbereich": {
@@ -195,10 +462,39 @@
         "status": "Entwurf",
         "abgestimmtAm": null
       },
-      "seite": { "format": "16:9", "raster": 8 },
+      "seite": {
+        "format": "16:9",
+        "raster": 8
+      },
       "bausteine": [
-        { "id": "b1", "typ": "kpi", "x": 16, "y": 16, "breite": 280, "hoehe": 140, "titel": "Abweichung gesamt", "kennzahl": "", "dimension": "", "filter": "", "notiz": "Kennzahl noch mit dem Fachbereich klären", "farbe": null },
-        { "id": "b2", "typ": "linie", "x": 312, "y": 16, "breite": 600, "hoehe": 300, "titel": "Kosten je Monat", "kennzahl": "", "dimension": "Monat", "filter": "", "notiz": "", "farbe": "#0391A9" }
+        {
+          "id": "b1",
+          "typ": "kpi",
+          "x": 16,
+          "y": 16,
+          "breite": 280,
+          "hoehe": 140,
+          "titel": "Abweichung gesamt",
+          "kennzahl": "",
+          "dimension": "",
+          "filter": "",
+          "notiz": "Kennzahl noch mit dem Fachbereich klären",
+          "farbe": null
+        },
+        {
+          "id": "b2",
+          "typ": "linie",
+          "x": 312,
+          "y": 16,
+          "breite": 600,
+          "hoehe": 300,
+          "titel": "Kosten je Monat",
+          "kennzahl": "",
+          "dimension": "Monat",
+          "filter": "",
+          "notiz": "",
+          "farbe": "#0391A9"
+        }
       ]
     },
     "sonderzeichen": {
@@ -211,11 +507,53 @@
         "status": "Abgestimmt",
         "abgestimmtAm": "2026-12-10"
       },
-      "seite": { "format": "16:9", "raster": 8 },
+      "seite": {
+        "format": "16:9",
+        "raster": 8
+      },
       "bausteine": [
-        { "id": "b1", "typ": "text", "x": 16, "y": 16, "breite": 800, "hoehe": 48, "titel": "Größenübersicht Grünflächen – Außenanlagen & Spielplätze", "kennzahl": "", "dimension": "", "filter": "", "notiz": "", "farbe": "#884B79" },
-        { "id": "b2", "typ": "kpi", "x": 16, "y": 80, "breite": 160, "hoehe": 120, "titel": "Grünfläche gesamt in m² – Stand Frühjahrsbegehung", "kennzahl": "Fläche in m²", "dimension": "", "filter": "", "notiz": "Maße aus Lageplänen (fiktiv)", "farbe": null },
-        { "id": "b3", "typ": "saeule", "x": 192, "y": 80, "breite": 600, "hoehe": 288, "titel": "Pflegeaufwand je Größenklasse (ä, ö, ü, ß)", "kennzahl": "Pflegestunden pro Jahr", "dimension": "Größenklasse", "filter": "Nur Außenflächen ≥ 50 m²", "notiz": "", "farbe": "#3ABDD8" }
+        {
+          "id": "b1",
+          "typ": "text",
+          "x": 16,
+          "y": 16,
+          "breite": 800,
+          "hoehe": 48,
+          "titel": "Größenübersicht Grünflächen – Außenanlagen & Spielplätze",
+          "kennzahl": "",
+          "dimension": "",
+          "filter": "",
+          "notiz": "",
+          "farbe": "#884B79"
+        },
+        {
+          "id": "b2",
+          "typ": "kpi",
+          "x": 16,
+          "y": 80,
+          "breite": 160,
+          "hoehe": 120,
+          "titel": "Grünfläche gesamt in m² – Stand Frühjahrsbegehung",
+          "kennzahl": "Fläche in m²",
+          "dimension": "",
+          "filter": "",
+          "notiz": "Maße aus Lageplänen (fiktiv)",
+          "farbe": null
+        },
+        {
+          "id": "b3",
+          "typ": "saeule",
+          "x": 192,
+          "y": 80,
+          "breite": 600,
+          "hoehe": 288,
+          "titel": "Pflegeaufwand je Größenklasse (ä, ö, ü, ß)",
+          "kennzahl": "Pflegestunden pro Jahr",
+          "dimension": "Größenklasse",
+          "filter": "Nur Außenflächen ≥ 50 m²",
+          "notiz": "",
+          "farbe": "#3ABDD8"
+        }
       ]
     }
   },

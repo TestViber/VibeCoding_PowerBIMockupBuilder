@@ -2,6 +2,23 @@
 
 import { einpassen, fehlendeAngaben, SEITE } from './zustand.js';
 
+const SCHRIFTDATEI = 'fonts/dm-sans-latin.woff2';
+let schriftDataUrl = null;
+
+/** Lädt DM Sans als data:-URL, damit die Schrift im exportierten Bild steckt. */
+async function schriftEinbetten() {
+  if (schriftDataUrl !== null) return schriftDataUrl;
+  try {
+    const puffer = new Uint8Array(await (await fetch(SCHRIFTDATEI)).arrayBuffer());
+    let binaer = '';
+    for (let i = 0; i < puffer.length; i += 0x8000) binaer += String.fromCharCode(...puffer.subarray(i, i + 0x8000));
+    schriftDataUrl = `data:font/woff2;base64,${btoa(binaer)}`;
+  } catch {
+    schriftDataUrl = '';
+  }
+  return schriftDataUrl;
+}
+
 // Auf claude.ai laufen Downloads über die Plattform („downloads“), lokal über einen normalen Link.
 let plattform = null;
 export function downloadsVorbereiten() {
@@ -70,11 +87,18 @@ export async function alsBild(svg, m) {
   kopie.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   kopie.setAttribute('width', SEITE.breite);
   kopie.setAttribute('height', SEITE.hoehe);
+  const schrift = await schriftEinbetten();
+  if (schrift) {
+    const stil = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    stil.textContent = `@font-face{font-family:'DM Sans';src:url(${schrift}) format('woff2');font-weight:100 1000;font-style:normal;}`;
+    kopie.insertBefore(stil, kopie.firstChild);
+  }
 
   const text = new XMLSerializer().serializeToString(kopie);
   const url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml;charset=utf-8' }));
   try {
     const img = await bildLaden(url);
+    if (img.decode) await img.decode().catch(() => {});
     const canvas = document.createElement('canvas');
     canvas.width = SEITE.breite * 2;
     canvas.height = SEITE.hoehe * 2;

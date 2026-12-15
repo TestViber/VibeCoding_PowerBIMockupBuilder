@@ -64,7 +64,14 @@ Eine Ansicht mit vier Bereichen:
 - Mitte: Berichtsseite im Format 16:9 mit Raster.
 - Rechts: Eigenschaften. Ohne Auswahl der Steckbrief, bei ausgewähltem Baustein dessen Angaben.
 
-Design: Farben aus der Gewobag-UI-Farbpalette (Primär 006678, 0391A9, 3ABDD8, 81D0E4; Neutral 3B3B38, AAA9A8, EBEAE9; Akzent 884B79; Hintergrund F7F6F5). Datenfarben in dieser Reihenfolge: 006678, 3ABDD8, 884B79, AAA9A8, 81D0E4. Schrift lokal einbinden, keine Google Fonts oder anderen externen Dienste. Bedienung am Desktop; Tastaturbedienung und ausreichende Kontraste.
+Design: Gewobag UI Farbpalette (Variante B, V11) und Gestaltung der Vorlage „Gewobag App Report – Management“ (Stand 15.12.2026):
+- Karten weiß mit Rahmen Neutral 200, eckig; Titel 13 px halbfett in Anthrazit 700, Untertitel 11,5 px in Neutral 600 (zeigt Kennzahl, Dimension und Filter).
+- KPI-Karte als Kachel in Blau 50 mit Rahmen Blau 200, Wert groß in Blau 700, Vergleich in Grün 650 bzw. Rot 650.
+- Diagramme: Gitterlinien Neutral 100, Achsen 10 px in Neutral 600, geglättete Linien mit Punkten, Hauptreihe Blau 700 mit leichter Fläche, weitere Reihen Blau 500, ab der dritten gestrichelt grau. Säulen in Blau 200, der höchste Wert in Blau 700. Balken auf grauer Spur. Ring mit Anteil in der Mitte.
+- Datenfarben in dieser Reihenfolge: 006678, 3ABDD8, AAA9A8, 81D0E4, D2D1D0; Anteile (Ring): 006678, 3ABDD8, B7E3EF, D2D1D0.
+- Datenschnitt als Pille wie die Filterleiste der Vorlage.
+- Schrift DM Sans, lokal eingebunden (SIL Open Font License), keine Google Fonts oder anderen externen Dienste.
+Bedienung am Desktop; Tastaturbedienung und ausreichende Kontraste.
 
 ## Nicht-Ziele
 - Wir bauen ausdrücklich nicht:
@@ -109,6 +116,6 @@ Weitere Festlegungen:
 - Berichtsseite 1280 × 720 Punkte, Raster 8. Bausteine dürfen sich überlappen. Mindestgröße 48 × 40.
 - Tastatur: Tab wählt einen Baustein, Pfeiltasten verschieben, Umschalt + Pfeiltasten ändern die Größe (je 8 Punkte), Eingabetaste springt zu den Angaben, Entf löscht nach Rückfrage, Esc hebt die Auswahl auf.
 - Jede inhaltliche Änderung (auch Verschieben) setzt „Abgestimmt“ auf „Entwurf“ zurück und löscht das Datum „Abgestimmt am“.
-- Farbauswahl je Baustein: Petrol 006678, Blau 0391A9, Türkis 3ABDD8, Hellblau 81D0E4, Aubergine 884B79, Anthrazit 3B3B38, Grau AAA9A8 oder „Automatisch“. Bei mehreren Reihen beginnt die Reihenfolge mit der gewählten Farbe, danach folgen die Datenfarben.
-- Hinweisfarben (Fehler E03355, Warnung ECC900) und die Abstufungen aus `daten.json` gelten als Teil der Palette.
+- Farbauswahl je Baustein: Blau 700, Blau 600, Blau 500, Blau 350, Violett 500, Violett 600, Anthrazit 700, Anthrazit 350 oder „Automatisch“. Bei mehreren Reihen beginnt die Reihenfolge mit der gewählten Farbe, danach folgen die Datenfarben.
+- Alle Stufen der Palette V11 (einschließlich Warnung, Erfolg, Fehler und Weiß als Fläche) stehen in `daten.json` und gelten als Teil der Palette.
 - Speichern und Export laden eine Datei herunter; der Dateiname leitet sich aus dem Berichtstitel ab.
