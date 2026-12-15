@@ -1,5 +1,7 @@
 // Zustand des Mockups (nur im Arbeitsspeicher) und gemeinsame Regeln.
 
+import { rueckfrage } from './rueckfrage.js';
+
 export const SEITE = { breite: 1280, hoehe: 720, raster: 8 };
 export const MIN = { breite: 48, hoehe: 40 };
 
@@ -91,12 +93,14 @@ export function fehlendeAngaben(m) {
   return fehlt;
 }
 
-export function bausteinLoeschen(id) {
+export async function bausteinLoeschen(id) {
   const index = zustand.mockup.bausteine.findIndex((b) => b.id === id);
   if (index < 0) return false;
   const titel = zustand.mockup.bausteine[index].titel;
-  if (!window.confirm(`Baustein „${titel}“ wirklich löschen?`)) return false;
-  aendern((m) => m.bausteine.splice(index, 1));
+  if (!(await rueckfrage(`Baustein „${titel}“ wirklich löschen?`, 'Löschen'))) return false;
+  const jetzt = zustand.mockup.bausteine.findIndex((b) => b.id === id);
+  if (jetzt < 0) return false;
+  aendern((m) => m.bausteine.splice(jetzt, 1));
   zustand.auswahl = null;
   melden('auswahl');
   melden('hinweis', `Baustein „${titel}“ gelöscht.`);

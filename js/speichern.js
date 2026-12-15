@@ -2,7 +2,31 @@
 
 import { einpassen, fehlendeAngaben, SEITE } from './zustand.js';
 
-export function herunterladen(blob, name) {
+// Auf claude.ai laufen Downloads über die Plattform („downloads“), lokal über einen normalen Link.
+let plattform = null;
+export function downloadsVorbereiten() {
+  if (typeof window.claude?.use !== 'function') return;
+  window.claude.use('downloads').then((d) => (plattform = d), () => (plattform = null));
+}
+
+/** Ergebnis: { ok, grund } – grund ist ein verständlicher Text, wenn nichts gespeichert wurde. */
+export async function herunterladen(blob, name) {
+  if (plattform) {
+    try {
+      await plattform.save({ filename: name, data: blob });
+      return { ok: true };
+    } catch (e) {
+      const grund = e?.code === 'declined'
+        ? 'Das Speichern wurde abgebrochen.'
+        : 'Speichern ist in dieser Ansicht nicht möglich. Bitte die Anwendung lokal starten (siehe README.md).';
+      return { ok: false, grund };
+    }
+  }
+  linkDownload(blob, name);
+  return { ok: true };
+}
+
+function linkDownload(blob, name) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -22,10 +46,10 @@ export function dateiname(m, endung) {
   return `${basis || 'mockup'}.${endung}`;
 }
 
-export function speichern(m) {
+export async function speichern(m) {
   const name = dateiname(m, 'json');
-  herunterladen(new Blob([JSON.stringify(m, null, 2) + '\n'], { type: 'application/json' }), name);
-  return name;
+  const ergebnis = await herunterladen(new Blob([JSON.stringify(m, null, 2) + '\n'], { type: 'application/json' }), name);
+  return { name, ...ergebnis };
 }
 
 function bildLaden(url) {
@@ -59,8 +83,7 @@ export async function alsBild(svg, m) {
     ctx.drawImage(img, 0, 0, SEITE.breite, SEITE.hoehe);
     const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/png'));
     const name = dateiname(m, 'png');
-    herunterladen(blob, name);
-    return name;
+    return { name, ...(await herunterladen(blob, name)) };
   } finally {
     URL.revokeObjectURL(url);
   }

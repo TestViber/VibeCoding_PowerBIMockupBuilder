@@ -157,6 +157,10 @@ legend { padding: 0 4px; font-weight: 600; }
 .knopf-sekundaer:hover, .knopf-gefahr:hover { background: var(--n100); }
 .hinweis-datenschutz { padding: 8px 10px; border-left: 4px solid var(--petrol); background: var(--petrol-50); font-size: 13px; }
 
+.rueckfrage { max-width: 420px; padding: 20px; border: 2px solid var(--petrol); border-radius: 6px; background: var(--n50); color: var(--n800); }
+.rueckfrage::backdrop { background: var(--n800); opacity: 0.4; }
+.rueckfrage p { margin: 0 0 8px; font-weight: 600; }
+
 @media (max-width: 1100px) {
   .arbeitsflaeche { grid-template-columns: 180px minmax(0, 1fr) 280px; }
 }

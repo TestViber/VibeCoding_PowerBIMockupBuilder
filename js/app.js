@@ -7,7 +7,8 @@ import {
 import { zeichneSeite } from './bausteine.js';
 import { seiteEinrichten, seitenPunkt, aufSeite, bausteinFokussieren } from './seite.js';
 import { eigenschaftenEinrichten, eigenschaftenZeichnen, positionAktualisieren, erstesFeldFokussieren, FARBAUSWAHL } from './eigenschaften.js';
-import { speichern, alsBild, dateiLesen, mockupPruefen } from './speichern.js';
+import { speichern, alsBild, dateiLesen, mockupPruefen, downloadsVorbereiten } from './speichern.js';
+import { rueckfrage, rueckfrageEinrichten } from './rueckfrage.js';
 
 const $ = (id) => document.getElementById(id);
 const svg = $('seite');
@@ -151,13 +152,13 @@ function katalogAufbauen() {
 
 // --- Werkzeugleiste ---
 
-function verwerfenErlaubt(frage) {
-  return !zustand.geaendert || window.confirm(frage);
+async function verwerfenErlaubt(frage) {
+  return !zustand.geaendert || rueckfrage(frage, 'Änderungen verwerfen');
 }
 
 function werkzeugleisteEinrichten() {
-  $('btn-neu').addEventListener('click', () => {
-    if (!verwerfenErlaubt('Es gibt ungespeicherte Änderungen. Trotzdem ein neues Mockup anlegen?')) return;
+  $('btn-neu').addEventListener('click', async () => {
+    if (!(await verwerfenErlaubt('Es gibt ungespeicherte Änderungen. Trotzdem ein neues Mockup anlegen?'))) return;
     fehlerAusblenden();
     mockupSetzen(leeresMockup());
     hinweis('Neues, leeres Mockup angelegt.');
@@ -181,22 +182,28 @@ function werkzeugleisteEinrichten() {
       fehlerZeigen(`„${datei.name}“ konnte nicht geöffnet werden. Das aktuelle Mockup bleibt erhalten.`, [ergebnis.fehler]);
       return;
     }
-    if (!verwerfenErlaubt('Es gibt ungespeicherte Änderungen. Trotzdem die Datei öffnen?')) return;
+    if (!(await verwerfenErlaubt('Es gibt ungespeicherte Änderungen. Trotzdem die Datei öffnen?'))) return;
     fehlerAusblenden();
     mockupSetzen(ergebnis.mockup);
     hinweis(ergebnis.hinweis || `„${datei.name}“ geöffnet.`);
   });
 
-  $('btn-speichern').addEventListener('click', () => {
-    const name = speichern(zustand.mockup);
-    zustand.geaendert = false;
+  $('btn-speichern').addEventListener('click', async () => {
+    const stand = JSON.stringify(zustand.mockup);
+    const { name, ok, grund } = await speichern(zustand.mockup);
+    if (!ok) {
+      fehlerZeigen('Die Datei wurde nicht gespeichert.', grund ? [grund] : []);
+      return;
+    }
+    if (JSON.stringify(zustand.mockup) === stand) zustand.geaendert = false;
     hinweis(`Gespeichert als „${name}“ (im Download-Ordner).`);
   });
 
   $('btn-png').addEventListener('click', async () => {
     try {
-      const name = await alsBild(svg, zustand.mockup);
-      hinweis(`Bild exportiert als „${name}“ (im Download-Ordner).`);
+      const { name, ok, grund } = await alsBild(svg, zustand.mockup);
+      if (ok) hinweis(`Bild exportiert als „${name}“ (im Download-Ordner).`);
+      else fehlerZeigen('Das Bild wurde nicht gespeichert.', grund ? [grund] : []);
     } catch {
       fehlerZeigen('Das Bild konnte nicht erzeugt werden. Bitte erneut versuchen.');
     }
@@ -247,6 +254,8 @@ async function start() {
     ]);
     return;
   }
+  downloadsVorbereiten();
+  rueckfrageEinrichten();
   eigenschaftenEinrichten($('formular'), $('eig-titel-ueberschrift'));
   seiteEinrichten(svg, { beiEnter: erstesFeldFokussieren });
   katalogAufbauen();

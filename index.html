@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Power BI Mockup Builder</title>
+  <meta name="claude:search" content="Werkzeug, um per Drag &amp; Drop ein Mockup einer Power-BI-Berichtsseite im Format 16:9 zu entwerfen. Links eine Leiste mit Bausteinen wie KPI-Karte, Diagrammen, Tabelle und Datenschnitt, in der Mitte die Berichtsseite, rechts Steckbrief und Anforderungen je Visual. Petrolfarbene Werkzeugleiste mit Speichern als JSON, Export als PNG und Status Entwurf oder Abgestimmt. Auch: Dashboard-Mockup, Wireframe, Berichtsentwurf.">
   <link rel="stylesheet" href="css/app.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -55,5 +56,13 @@
       <form id="formular" novalidate></form>
     </aside>
   </main>
+
+  <dialog id="rueckfrage" class="rueckfrage" aria-labelledby="rueckfrage-text">
+    <p id="rueckfrage-text"></p>
+    <div class="knopfreihe">
+      <button type="button" id="rueckfrage-nein" class="knopf-sekundaer">Abbrechen</button>
+      <button type="button" id="rueckfrage-ja" class="knopf-gefahr">Ja</button>
+    </div>
+  </dialog>
 </body>
 </html>
